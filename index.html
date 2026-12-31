@@ -32,7 +32,6 @@
   font-display: swap;
 }
 /* ❗ FZFangSong页面完全未使用，直接删除 @font‑face */
-
 /* 倒计时数字专用粗体字体 XITS‑Bold */
 @font-face {
   font-family: "XITS‑Bold";
@@ -74,7 +73,7 @@
     background-image:
       radial-gradient(circle at 20% 30%, rgba(200, 200, 255, 0.3) 0%, transparent 50%),
       radial-gradient(circle at 80% 70%, rgba(200, 255, 255, 0.3) 0%, transparent 50%);
-    background-attachment: fixed;
+background-attachment: fixed;
   }
   .container {
     width: 100%;
@@ -123,7 +122,7 @@
                 transform 0.18s ease-in,
                 background 0.3s cubic-bezier(0.4, 0, 0.2, 1),
                 box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  }
+}
   .cd-card.is-visible {
     opacity: 1;
     transform: scale(1);
@@ -169,7 +168,7 @@
     align-items: center;
     gap: 16px;
     text-decoration: none;
-    color: inherit;
+color: inherit;
     background: rgba(255, 255, 255, 0.72);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
@@ -204,7 +203,7 @@
   .icon svg {
     width: 22px;
     height: 22px;
-    display: block;
+display: block;
     overflow: visible;
   }
   .glass-card:active .icon {
@@ -251,7 +250,7 @@
         0 12px 40px rgba(0, 0, 0, 0.07),
         inset 0 1px 0 rgba(255, 255, 255, 1),
         inset 0 -1px 0 rgba(255, 255, 255, 0.45);
-    }
+}
     .glass-card:hover .arrow {
       transform: translateX(5px);
       color: #1a1a1a;
@@ -295,7 +294,7 @@
   <div class="header">
     <div class="logo" style="font-family:'FZHei','PingFang SC','Microsoft YaHei',sans-serif;">孤鸿组</div>
     <div class="subtitle" style="font-family:'FZKai','PingFang SC','Microsoft YaHei',sans-serif;">学习资料中心</div>
-    <div class="divider"></div>
+<div class="divider"></div>
   </div>
   <div class="countdown">
     <div class="glass-card cd-card is-visible" id="cdDays" role="button" tabindex="0" aria-label="切换到天分秒倒计时">
@@ -309,12 +308,12 @@
         </svg>
       </div>
       <div class="card-text">
-        <p class="cd-label" id="cdDaysLabel" style="font-family:'FZKai','PingFang SC','Microsoft YaHei',sans-serif;">距离期中检测</p>
+        <p class="cd-label" id="cdDaysLabel" style="font-family:'FZKai','PingFang SC','Microsoft YaHei',sans-serif;">距离期末考试</p>
         <div class="cd-value" id="cdDaysValue">
           <span class="cd-affix">还有</span><span class="cd-num" style="font-family:'XITS‑Bold',serif;">8</span><span class="cd-unit">天</span>
         </div>
         <p class="cd-hint" style="font-family:'FZKai','PingFang SC','Microsoft YaHei',sans-serif;">点击切换到天分秒</p>
-      </div>
+</div>
     </div>
     <div class="glass-card cd-card" id="cdDHMS" role="button" tabindex="0" aria-label="切换到分秒倒计时">
       <div class="icon">
@@ -326,12 +325,12 @@
         </svg>
       </div>
       <div class="card-text">
-        <p class="cd-label" id="cdDHMSLabel" style="font-family:'FZKai','PingFang SC','Microsoft YaHei',sans-serif;">距离期中检测</p>
+        <p class="cd-label" id="cdDHMSLabel" style="font-family:'FZKai','PingFang SC','Microsoft YaHei',sans-serif;">距离期末考试</p>
         <div class="cd-value" id="cdDHMSValue">
           <span class="cd-affix">还有</span><span class="cd-num" style="font-family:'XITS‑Bold',serif;">8</span><span class="cd-unit">天</span>
           <span class="cd-num" style="font-family:'XITS‑Bold',serif;">00</span><span class="cd-unit">时</span>
           <span class="cd-num" style="font-family:'XITS‑Bold',serif;">00</span><span class="cd-unit">分</span>
-          <span class="cd-num" style="font-family:'XITS‑Bold',serif;">00</span><span class="cd-unit">秒</span>
+<span class="cd-num" style="font-family:'XITS‑Bold',serif;">00</span><span class="cd-unit">秒</span>
         </div>
         <p class="cd-hint" style="font-family:'FZKai','PingFang SC','Microsoft YaHei',sans-serif;">点击切换到分秒</p>
       </div>
@@ -345,14 +344,15 @@
         </svg>
       </div>
       <div class="card-text">
-        <p class="cd-label" id="cdTimeLabel" style="font-family:'FZKai','PingFang SC','Microsoft YaHei',sans-serif;">距离期中检测</p>
+        <p class="cd-label" id="cdTimeLabel" style="font-family:'FZKai','PingFang SC','Microsoft YaHei',sans-serif;">距离期末考试</p>
         <div class="cd-value" id="cdTimeValue">
           <span class="cd-affix">还有</span><span class="cd-num" style="font-family:'XITS‑Bold',serif;">11520</span><span class="cd-unit">分</span><span class="cd-num" style="font-family:'XITS‑Bold',serif;">00</span><span class="cd-unit">秒</span>
-        </div>
+</div>
         <p class="cd-hint" style="font-family:'FZKai','PingFang SC','Microsoft YaHei',sans-serif;">点击返回天数</p>
       </div>
     </div>
   </div>
+ 
   <div class="menu">
     <a href="work.html" class="glass-card">
       <div class="icon">
@@ -366,7 +366,7 @@
       </div>
       <div class="card-text">
         <h2 style="font-family:'FZHei','PingFang SC','Microsoft YaHei',sans-serif;">作业清单</h2>
-        <p style="font-family:'FZKai','PingFang SC','Microsoft YaHei',sans-serif;">查看各科作业安排</p>
+<p style="font-family:'FZKai','PingFang SC','Microsoft YaHei',sans-serif;">查看各科作业安排</p>
       </div>
       <span class="arrow">→</span>
     </a>
@@ -384,14 +384,30 @@
       </div>
       <span class="arrow">→</span>
     </a>
+    <a href="PEMarks.html" class="glass-card">
+      <div class="icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="14" r="7.2" />
+          <path d="M12 10.2v3.8l2.6 1.6" />
+          <path d="M9.2 2.8h5.6" />
+          <path d="M12 2.8v4" />
+        </svg>
+      </div>
+      <div class="card-text">
+        <h2 style="font-family:'FZHei','PingFang SC','Microsoft YaHei',sans-serif;">体育分数计算</h2>
+        <p style="font-family:'FZKai','PingFang SC','Microsoft YaHei',sans-serif;">换算体育成绩与折合分</p>
+      </div>
+      <span class="arrow">→</span>
+    </a>
   </div>
   <div class="footer" style="font-family:'FZKai','PingFang SC','Microsoft YaHei',sans-serif;">孤鸿组 · 好好学习 天天向上</div>
 </div>
 <script>
 (function () {
   'use strict';
-  var EXAM_TS  = new Date(2026, 10, 19, 8, 0, 0, 0).getTime();
-  var EXAM_MID = new Date(2026, 10, 19, 0, 0, 0, 0).getTime();
+  var EXAM_TS  = new Date(2027, 0, 14, 8, 0, 0, 0).getTime();
+  var EXAM_MID = new Date(2027, 0, 14, 0, 0, 0, 0).getTime();
   var DAY_MS   = 86400000;
   var HOUR_MS  = 3600000;
   var MIN_MS   = 60000;
@@ -399,7 +415,7 @@
   var cardDHMS  = document.getElementById('cdDHMS');
   var cardTime  = document.getElementById('cdTime');
   var labelDays = document.getElementById('cdDaysLabel');
-  var valueDays = document.getElementById('cdDaysValue');
+var valueDays = document.getElementById('cdDaysValue');
   var labelDHMS = document.getElementById('cdDHMSLabel');
   var valueDHMS = document.getElementById('cdDHMSValue');
   var labelTime = document.getElementById('cdTimeLabel');
@@ -421,7 +437,7 @@
   cardTime.addEventListener('click', showDaysCard);
   cardDays.addEventListener('keydown', e => {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showDHMSCard(); }
-  });
+});
   cardDHMS.addEventListener('keydown', e => {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showTimeCard(); }
   });
@@ -447,29 +463,29 @@
     todayMid.setHours(0, 0, 0, 0);
     var dayDelta = Math.round((EXAM_MID - todayMid.getTime()) / DAY_MS);
     if (dayDelta > 0) {
-      labelDays.textContent = '距离期中检测';
+labelDays.textContent = '距离期末考试';
       valueDays.innerHTML =
         '<span class="cd-affix">还有</span>' +
         '<span class="cd-num" style="font-family:\'XITS‑Bold\',serif;">' + dayDelta + '</span>' +
         '<span class="cd-unit">天</span>';
     } else if (dayDelta === 0) {
-      labelDays.textContent = '期中检测';
+      labelDays.textContent = '期末考试';
       valueDays.innerHTML = '<span class="cd-num" style="font-family:\'XITS‑Bold\',serif;">今天</span><span class="cd-unit">开考</span>';
     } else {
-      labelDays.textContent = '期中检测';
+      labelDays.textContent = '期末考试';
       valueDays.innerHTML =
         '<span class="cd-affix">已过去</span>' +
         '<span class="cd-num" style="font-family:\'XITS‑Bold\',serif;">' + (-dayDelta) + '</span>' +
         '<span class="cd-unit">天</span>';
     }
-    labelDHMS.textContent = isPast ? '期中检测' : '距离期中检测';
+    labelDHMS.textContent = isPast ? '期末考试' : '距离期末考试';
     valueDHMS.innerHTML =
       '<span class="cd-affix">' + (isPast ? '已过去' : '还有') + '</span>' +
       '<span class="cd-num" style="font-family:\'XITS‑Bold\',serif;">' + days + '</span><span class="cd-unit">天</span>' +
       '<span class="cd-num" style="font-family:\'XITS‑Bold\',serif;">' + pad2(hours) + '</span><span class="cd-unit">时</span>' +
       '<span class="cd-num" style="font-family:\'XITS‑Bold\',serif;">' + pad2(mins) + '</span><span class="cd-unit">分</span>' +
       '<span class="cd-num" style="font-family:\'XITS‑Bold\',serif;">' + pad2(secs) + '</span><span class="cd-unit">秒</span>';
-    labelTime.textContent = isPast ? '期中检测' : '距离期中检测';
+    labelTime.textContent = isPast ? '期末考试' : '距离期末考试';
     valueTime.innerHTML =
       '<span class="cd-affix">' + (isPast ? '已过去' : '还有') + '</span>' +
       '<span class="cd-num" style="font-family:\'XITS‑Bold\',serif;">' + totalMin + '</span><span class="cd-unit">分</span>' +

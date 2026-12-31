@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>体育分数计算 · 孤鸿组</title>
+<link rel="preload" href="./fonts/方正书宋简体.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/XITS.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/XITS-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face {
+  font-family: "FZHei";
+  src: url("./fonts/方正黑体简体.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "FZShuSong";
+  src: url("./fonts/方正书宋简体.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "FZKai";
+  src: url("./fonts/方正楷体简体.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "XITS-Bold";
+  src: url("./fonts/XITS-Bold.woff2") format("woff2");
+font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "XITS";
+  src: url("./fonts/XITS.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00BF, U+00D7, U+00F7, U+2000-206F, U+2100-214F;
+  font-display: swap;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'XITS', 'FZShuSong', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-weight: normal;
+  -webkit-tap-highlight-color: transparent;
+}
+html, body {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+body {
+  min-height: 100vh;
+  padding: 24px;
+  color: #1a1a1a;
+  background: #f0f2f5;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(200,200,255,0.30) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(200,255,255,0.30) 0%, transparent 50%);
+  background-attachment: fixed;
+}
+.container { max-width: 640px; margin: 0 auto; }
+.header {
+  text-align: center;
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadeDown 0.6s cubic-bezier(0.4,0,0.2,1) 0.05s forwards;
+}
+.header-top {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+.header h1 {
+  font-family: 'FZHei', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 1.75rem;
+  letter-spacing: 3px;
+}
+.subtitle {
+  font-family: 'FZKai', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 4px;
+  color: #9a9a9a;
+  text-indent: 4px;
+}
+.divider {
+  width: 32px;
+  height: 3px;
+  border-radius: 2px;
+  background: #1a1a1a;
+  opacity: 0.85;
+  margin: 14px auto 0;
+}
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: #666;
+  font-family: 'FZKai', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 0.85rem;
+  padding: 8px 16px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.65);
+  backdrop-filter: blur(20px);
+-webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.8);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+  transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
+}
+.back-btn svg { width: 14px; height: 14px; }
+.back-btn:active { transform: scale(0.95); background: rgba(255,255,255,0.9); }
+@media (hover:hover) { .back-btn:hover { transform: translateY(-1px); background: rgba(255,255,255,0.9); } }
+
+.card {
+  width: 100%;
+  margin-bottom: 14px;
+  padding: 18px 20px;
+  border-radius: 22px;
+  background: rgba(255,255,255,0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,0.82);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.05);
+  opacity: 0;
+  translate: 0 30px;
+  animation: cardIn 0.55s cubic-bezier(0.22,0.9,0.35,1) forwards;
+}
+.card:nth-of-type(1) { animation-delay: 0.08s; }
+.card:nth-of-type(2) { animation-delay: 0.14s; }
+.card:nth-of-type(3) { animation-delay: 0.20s; }
+.card:nth-of-type(4) { animation-delay: 0.26s; }
+
+.card-head {
+display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.icon {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: linear-gradient(180deg, #3a5169 0%, #2c3e50 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), inset 0 -1px 0 rgba(0,0,0,0.18);
+}
+.icon svg { width: 19px; height: 19px; }
+.card-title {
+  flex: 1;
+  min-width: 0;
+  font-family: 'FZHei', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+}
+.max-tag {
+  flex-shrink: 0;
+  padding: 3px 9px;
+  border-radius: 7px;
+  color: #fff;
+  font-family: 'FZHei', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.5px;
+  background: linear-gradient(180deg, #3a5169 0%, #2c3e50 100%);
+}
+
+.gender-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 5px;
+  border-radius: 16px;
+  background: rgba(232,238,247,0.82);
+}
+.gender-btn {
+  height: 38px;
+  border: 0;
+  border-radius: 12px;
+  color: #66758a;
+  background: transparent;
+  font-family: 'FZHei', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 0.88rem;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.24s cubic-bezier(0.22,0.9,0.35,1);
+}
+.gender-btn.active {
+  color: #174a7d;
+  background: linear-gradient(180deg, rgba(214,236,254,0.96), rgba(158,202,244,0.94));
+  box-shadow: 0 6px 18px rgba(120,175,230,0.24), inset 0 1px 0 rgba(255,255,255,0.98);
+}
+.ratio-field {
+  display: grid;
+  grid-template-columns: auto 150px;
+  align-items: center;
+  gap: 12px;
+  margin-top: 0;
+}
+.ratio-field label {
+  color: #66758a;
+  font-family: 'FZHei', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 1px;
+}
+.ratio-field .input-wrap input { text-align: right; }
+.ratio-error {
+  grid-column: 1 / -1;
+  margin-top: -4px;
+}
+
+.field-label {
+  display: block;
+  margin: 14px 0 8px;
+  color: #66758a;
+  font-family: 'FZHei', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+font-size: 0.76rem;
+  letter-spacing: 1px;
+}
+select, input {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid rgba(151,174,203,0.32);
+  border-radius: 13px;
+  outline: none;
+  color: #1a1a1a;
+  background: rgba(255,255,255,0.88);
+  font-family: 'XITS', 'FZShuSong', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 0.95rem;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+}
+select {
+  padding: 0 12px;
+  cursor: pointer;
+}
+input {
+  padding: 0 12px;
+  text-align: center;
+}
+input:focus, select:focus {
+  border-color: rgba(91,155,213,0.75);
+  box-shadow: 0 0 0 3px rgba(91,155,213,0.13);
+}
+input:active, select:active { transform: scale(0.99); }
+.input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.input-wrap input { flex: 1; min-width: 0; }
+.unit {
+  flex-shrink: 0;
+  color: #66758a;
+  font-family: 'FZKai', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 0.86rem;
+}
+.time-inputs {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto;
+align-items: center;
+  gap: 8px;
+}
+.time-inputs input { width: 100%; }
+.time-sep {
+  color: #66758a;
+  font-family: 'FZKai', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+.error-text {
+  display: none;
+  margin-top: 8px;
+  color: #c44848;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+.error-text.show { display: block; }
+.input-invalid {
+  border-color: rgba(196,72,72,0.72) !important;
+  box-shadow: 0 0 0 3px rgba(196,72,72,0.10) !important;
+}
+
+.calc-btn {
+  width: 100%;
+  height: 48px;
+  margin-top: 18px;
+  border: 0;
+  border-radius: 16px;
+  color: #fff;
+  cursor: pointer;
+  font-family: 'FZHei', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 4px;
+  text-indent: 4px;
+  background: linear-gradient(180deg, #4d78a8 0%, #2c527c 100%);
+  box-shadow: 0 10px 24px rgba(44,82,124,0.24), inset 0 1px 0 rgba(255,255,255,0.22);
+  transition: transform 0.18s, box-shadow 0.2s;
+}
+.calc-btn:active { transform: scale(0.98); box-shadow: 0 5px 14px rgba(44,82,124,0.20); }
+@media (hover:hover) { .calc-btn:hover { transform: translateY(-1px); box-shadow: 0 14px 30px rgba(44,82,124,0.28); } }
+
+.note {
+  margin: 2px 2px 18px;
+  color: #8a98aa;
+  font-family: 'FZKai', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 0.72rem;
+  line-height: 1.7;
+  letter-spacing: 0.5px;
+}
+
+.result {
+  display: none;
+  margin-bottom: 16px;
+  padding: 22px 20px;
+  border-radius: 24px;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,0.88), rgba(235,244,255,0.78));
+  border: 1px solid rgba(255,255,255,0.9);
+  box-shadow: 0 14px 42px rgba(74,126,180,0.16);
+  animation: resultIn 0.42s cubic-bezier(0.22,0.9,0.35,1) both;
+}
+.result.show { display: block; }
+.result-total {
+  text-align: center;
+  padding-bottom: 18px;
+  border-bottom: 1px dashed rgba(83,126,171,0.28);
+}
+.result-label {
+  color: #6c819b;
+  font-family: 'FZKai', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 4px;
+  text-indent: 4px;
+}
+.total-num {
+  margin-top: 6px;
+color: #245a91;
+  font-family: 'XITS-Bold', 'XITS', serif;
+  font-size: 3.2rem;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+.total-unit {
+  margin-left: 6px;
+  color: #6c819b;
+  font-family: 'FZHei', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 0.9rem;
+}
+.raw-line {
+  margin-top: 8px;
+  color: #7d8da3;
+  font-family: 'FZKai', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+}
+.raw-line strong {
+  color: #42566e;
+  font-family: 'XITS-Bold', 'XITS', serif;
+  font-size: 1rem;
+  font-weight: normal;
+}
+.result-list { margin-top: 8px; }
+.result-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 14px;
+  align-items: center;
+  padding: 14px 2px;
+  border-bottom: 1px dashed rgba(83,126,171,0.18);
+}
+.result-item:last-child { border-bottom: 0; }
+.result-project {
+  font-family: 'FZHei', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 0.9rem;
+  color: #26384d;
+}
+.result-data {
+  grid-column: 1 / -1;
+color: #66758a;
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+.result-score {
+  color: #245a91;
+  font-family: 'XITS-Bold', 'XITS', serif;
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.result-score small {
+  color: #8a98aa;
+  font-family: 'FZKai', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 0.72rem;
+}
+.result-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(83,126,171,0.22);
+}
+.bottom-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: 'FZHei', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  color: #66758a;
+  font-size: 0.78rem;
+  letter-spacing: 1px;
+}
+.bottom-cell:last-child { text-align: right; }
+.bottom-cell strong {
+  color: #245a91;
+  font-family: 'XITS-Bold', 'XITS', serif;
+  font-size: 1.55rem;
+  font-weight: normal;
+  line-height: 1.2;
+}
+.bottom-cell.converted strong { color: #174a7d; }
+
+.footer {
+  margin-top: 28px;
+text-align: center;
+  color: #b5b5b5;
+  font-family: 'FZKai', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 2px;
+}
+
+@keyframes fadeDown { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes cardIn { from { opacity: 0; translate: 0 30px; } to { opacity: 1; translate: 0 0; } }
+@keyframes resultIn { from { opacity: 0; transform: translateY(14px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+@media (max-width: 420px) {
+  body { padding: 18px 14px; }
+  .card { padding: 16px 15px; border-radius: 20px; }
+  .header h1 { font-size: 1.55rem; }
+  .total-num { font-size: 2.75rem; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="header-top">
+      <h1>体育分数计算</h1>
+      <a href="qa.html" class="back-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M15 18l-6-6 6-6"/>
+        </svg>
+        返回
+      </a>
+    </div>
+    <div class="subtitle">湖南省初中学业水平体育与健康</div>
+    <div class="divider"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8" r="3.2"/>
+          <path d="M5.5 20c.8-3.6 3.4-5.2 6.5-5.2s5.7 1.6 6.5 5.2"/>
+        </svg>
+      </div>
+      <div class="card-title">选择性别</div>
+      <span class="max-tag">先选择</span>
+    </div>
+    <div class="gender-switch" role="group" aria-label="选择性别">
+      <button class="gender-btn active" type="button" data-gender="male">男</button>
+      <button class="gender-btn" type="button" data-gender="female">女</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4 7h16"/>
+          <path d="M4 12h16"/>
+          <path d="M4 17h10"/>
+          <path d="M17 15l3 3-3 3"/>
+        </svg>
+      </div>
+      <div class="card-title">折合设置</div>
+      <span class="max-tag">可修改</span>
+    </div>
+    <div class="ratio-field">
+      <label for="ratioInput">折合比例</label>
+      <div class="input-wrap">
+        <input id="ratioInput" type="number" min="0" max="100" step="0.1" inputmode="decimal" value="50" placeholder="50">
+        <span class="unit">%</span>
+      </div>
+      <div class="error-text ratio-error" id="ratioError"></div>
+    </div>
+  </div>
+
+  <section class="result" id="resultPanel" aria-live="polite">
+    <div class="result-total">
+      <div class="result-label">折合分 · <span id="ratioText">50%</span></div>
+      <div><span class="total-num" id="convertedScore">0</span><span class="total-unit">分</span></div>
+      <div class="raw-line">原始总分：<strong id="rawTotal">0</strong> 分</div>
+    </div>
+    <div class="result-list" id="resultList"></div>
+<div class="result-bottom">
+      <div class="bottom-cell">
+        <span>原始总分</span>
+        <strong id="bottomTotal">0 分</strong>
+      </div>
+      <div class="bottom-cell converted">
+        <span>折合总分</span>
+        <strong id="bottomConverted">0 分</strong>
+      </div>
+    </div>
+  </section>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="14" r="7.2"/>
+          <path d="M12 10.2v3.8l2.6 1.6"/>
+          <path d="M9.2 2.8h5.6"/>
+          <path d="M12 2.8v4"/>
+        </svg>
+      </div>
+      <div class="card-title" id="runTitle">1000米跑</div>
+      <span class="max-tag">40分</span>
+    </div>
+    <label class="field-label" for="runMin">跑步成绩</label>
+    <div class="time-inputs">
+      <input id="runMin" type="number" min="0" max="20" step="1" inputmode="numeric" placeholder="分">
+<span class="time-sep">分</span>
+      <input id="runSec" type="number" min="0" max="59" step="1" inputmode="numeric" placeholder="秒">
+      <span class="time-sep">秒</span>
+    </div>
+    <div class="error-text" id="runError"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 17l5-5 4 3 7-8"/>
+          <path d="M15 7h5v5"/>
+        </svg>
+      </div>
+      <div class="card-title">身体素质测试</div>
+      <span class="max-tag">20分</span>
+    </div>
+    <label class="field-label" for="physicalProject">选择项目</label>
+    <select id="physicalProject"></select>
+    <label class="field-label" id="physicalValueLabel" for="physicalValue">成绩</label>
+    <div class="input-wrap" id="physicalInputWrap"></div>
+    <div class="error-text" id="physicalError"></div>
+  </div>
+
+  <div class="card">
+<div class="card-head">
+      <div class="icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.6"/>
+          <path d="M7.5 12.5l3 3 6-7"/>
+        </svg>
+      </div>
+      <div class="card-title">运动技能测试</div>
+      <span class="max-tag">40分</span>
+    </div>
+    <label class="field-label" for="skillProject">选择项目</label>
+    <select id="skillProject"></select>
+    <label class="field-label" id="skillValueLabel" for="skillValue">成绩</label>
+    <div class="input-wrap" id="skillInputWrap"></div>
+    <div class="error-text" id="skillError"></div>
+  </div>
+
+  <p class="note">说明：计数类成绩按实际整数向下取整；成绩处于两档之间时，按较低一档计分。跑步、游泳等计时项目按“分、秒”填写。折合分＝原始总分×折合比例，默认比例为 50%。</p>
+  <button class="calc-btn" id="calculateBtn" type="button">计 算</button>
+
+  <div class="footer">孤鸿组 · 体育分数计算</div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var PHYSICAL_SCORES = [20, 18, 16, 14, 12, 10, 8, 6, 4, 2];
+var SKILL_SCORES = [40, 38, 36, 34, 32, 30, 28, 26, 24, 22, 20, 18, 16, 14, 12, 10, 8, 6];
+
+  var RUN_DATA = {
+    male: {
+      name: '1000米跑',
+      thresholds: [230, 233, 235, 240, 245, 255, 265, 275, 295, 305, 315, 325, 335, 345, 355, 365, 375, 385]
+    },
+    female: {
+      name: '800米跑',
+      thresholds: [218, 220, 225, 230, 235, 245, 255, 270, 285, 290, 295, 300, 305, 310, 315, 320, 325, 330]
+    }
+  };
+
+  var PHYSICAL_PROJECTS = {
+    rope: {
+      label: '一分钟跳绳',
+      unit: '次',
+      type: 'count',
+      mode: 'higher',
+      male: [180, 160, 140, 120, 100, 90, 80, 70, 60],
+      female: [170, 150, 130, 110, 90, 80, 70, 60, 50]
+    },
+    longJump: {
+      label: '立定跳远',
+      unit: '厘米',
+      type: 'count',
+      mode: 'higher',
+      male: [250, 240, 225, 205, 185, 180, 175, 170, 165],
+      female: [202, 190, 176, 160, 146, 140, 135, 130, 125]
+    },
+    medicine: {
+      label: '投掷实心球',
+      unit: '米',
+      type: 'decimal',
+      mode: 'higher',
+      male: [10.0, 9.5, 9.0, 8.5, 8.0, 7.5, 7.0, 6.5, 6.0, 5.6],
+female: [7.5, 7.2, 6.8, 6.5, 6.0, 5.8, 5.6, 5.4, 5.2]
+    },
+    strength: {
+      label: function (gender) { return gender === 'male' ? '引体向上' : '一分钟仰卧起坐'; },
+      unit: '次',
+      type: 'count',
+      mode: 'higher',
+      scores: {
+        male: [20, 18, 16, 14, 12, 10, 6],
+        female: PHYSICAL_SCORES
+      },
+      male: [8, 7, 6, 5, 4, 3, 2],
+      female: [45, 40, 36, 32, 28, 24, 20, 16, 12]
+    },
+    sprint: {
+      label: '50米跑',
+      unit: '秒',
+      type: 'decimal',
+      mode: 'lower',
+      male: [7.3, 7.5, 7.7, 8.7, 9.7, 9.9, 10.1, 10.5, 10.7],
+      female: [7.9, 8.1, 8.7, 9.7, 10.7, 10.9, 11.1, 11.3, 11.5]
+    }
+  };
+
+  var SKILL_PROJECTS = {
+    basketball: {
+      label: '篮球运球绕杆', unit: '秒', type: 'decimal', mode: 'lower',
+      male: [12.0, 12.4, 12.8, 13.2, 13.7, 14.2, 14.7, 15.2, 15.8, 17.0, 18.0, 19.0, 20.0, 21.0, 22.0, 23.0, 24.0, 25.0],
+      female: [14.2, 14.8, 15.4, 16.0, 16.6, 17.6, 18.6, 19.6, 20.6, 22.0, 23.0, 24.0, 25.0, 26.0, 28.0, 29.0, 30.0, 31.0]
+},
+    football: {
+      label: '足球运球绕杆', unit: '秒', type: 'decimal', mode: 'lower',
+      male: [9.0, 9.2, 9.5, 9.8, 10.1, 10.5, 10.8, 11.1, 11.6, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0, 19.0, 21.0],
+      female: [11.4, 11.8, 12.3, 12.8, 13.3, 13.9, 14.5, 15.1, 15.7, 16.0, 17.0, 18.0, 19.0, 20.0, 21.0, 22.0, 23.0, 24.0]
+    },
+    volleyball: {
+      label: '排球正面双手垫球', unit: '次', type: 'count', mode: 'higher',
+      male: [40, 37, 34, 32, 30, 28, 26, 24, 22, 20, 18, 17, 16, 15, 14, 13, 12, 11],
+      female: [35, 33, 31, 29, 27, 25, 23, 21, 19, 17, 16, 15, 14, 13, 12, 11, 10, 9]
+    },
+    tableTennis: {
+      label: '乒乓球左推右攻', unit: '次', type: 'count', mode: 'higher', both: [25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8]
+    },
+    badminton: {
+      label: '羽毛球击高远球', unit: '分', type: 'count', mode: 'higher', both: [100, 95, 90, 85, 80, 75, 70, 65, 60, 55, 50, 45, 40, 35, 30, 25, 20, 15]
+    },
+    swim200: {
+      label: '游泳200米', unit: '', type: 'time', mode: 'lower',
+male: [360, 365, 370, 380, 390, 395, 400, 410, 420, 425, 430, 435, 440, 445, 450, 455, 460, 465],
+      female: [390, 395, 400, 410, 420, 425, 430, 440, 450, 455, 460, 465, 470, 475, 480, 485, 490, 495]
+    },
+    swim100: {
+      label: '游泳100米', unit: '', type: 'time', mode: 'lower',
+      male: [130, 132, 134, 135, 136, 138, 140, 142, 145, 148, 150, 153, 155, 158, 160, 163, 165, 168],
+      female: [140, 142, 144, 145, 146, 149, 152, 155, 158, 160, 163, 165, 168, 170, 173, 175, 178, 178]
+    },
+    swim50: {
+      label: '游泳50米', unit: '', type: 'time', mode: 'lower',
+      male: [75, 80, 90, 105, 110, 115, 120, 125, 130, 135, 140, 145, 150, 155, 160, 165, 170, 175],
+      female: [90, 105, 115, 120, 125, 130, 135, 140, 145, 150, 155, 160, 165, 170, 175, 180, 185, 190]
+    },
+    swim25: {
+      label: '游泳25米', unit: '秒', type: 'decimal', mode: 'lower',
+      male: [24.0, 25.0, 26.0, 27.0, 28.0, 29.0, 30.0, 31.0, 32.0, 33.0, 34.0, 35.0, 36.0, 37.0, 38.0, 39.0, 40.0, 41.0],
+      female: [27.0, 28.0, 29.0, 30.0, 31.0, 32.0, 33.0, 34.0, 35.0, 36.0, 37.0, 38.0, 39.0, 40.0, 41.0, 42.0, 43.0, 44.0]
+},
+    tennis: {
+      label: '网球正手击球', unit: '分', type: 'count', mode: 'higher',
+      male: [130, 122, 114, 106, 98, 90, 82, 74, 66, 58, 50, 46, 42, 38, 34, 30, 26, 18],
+      female: [120, 112, 104, 96, 88, 80, 72, 64, 56, 48, 40, 36, 32, 28, 24, 20, 16, 8]
+    },
+    shuttlecock: {
+      label: '一分钟踢毽子', unit: '个', type: 'count', mode: 'higher', both: [80, 75, 70, 65, 60, 55, 50, 45, 40, 38, 35, 32, 30, 27, 25, 22, 20, 17]
+    }
+  };
+
+  var gender = 'male';
+  var physicalKey = 'rope';
+  var skillKey = 'volleyball';
+
+  var genderButtons = Array.prototype.slice.call(document.querySelectorAll('.gender-btn'));
+  var runTitle = document.getElementById('runTitle');
+  var physicalSelect = document.getElementById('physicalProject');
+  var skillSelect = document.getElementById('skillProject');
+  var physicalLabel = document.getElementById('physicalValueLabel');
+  var skillLabel = document.getElementById('skillValueLabel');
+  var physicalWrap = document.getElementById('physicalInputWrap');
+var skillWrap = document.getElementById('skillInputWrap');
+  var runError = document.getElementById('runError');
+  var physicalError = document.getElementById('physicalError');
+  var skillError = document.getElementById('skillError');
+  var resultPanel = document.getElementById('resultPanel');
+  var resultList = document.getElementById('resultList');
+  var convertedScore = document.getElementById('convertedScore');
+  var rawTotal = document.getElementById('rawTotal');
+  var ratioText = document.getElementById('ratioText');
+  var bottomTotal = document.getElementById('bottomTotal');
+  var bottomConverted = document.getElementById('bottomConverted');
+  var ratioInput = document.getElementById('ratioInput');
+  var ratioError = document.getElementById('ratioError');
+  var runMinInput = document.getElementById('runMin');
+  var runSecInput = document.getElementById('runSec');
+  var lastTotal = null;
+
+  function createDraft() {
+    return {
+      runMin: '',
+      runSec: '',
+      physical: {},
+skill: {}
+    };
+  }
+  var sharedDraft = createDraft();
+  var drafts = {
+    male: sharedDraft,
+    female: sharedDraft
+  };
+
+  function projectName(config) {
+    return typeof config.label === 'function' ? config.label(gender) : config.label;
+  }
+
+  function fillSelect(select, data, selected) {
+    select.innerHTML = Object.keys(data).map(function (key) {
+      var label = projectName(data[key]);
+      return '<option value="' + key + '"' + (key === selected ? ' selected' : '') + '>' + label + '</option>';
+    }).join('');
+  }
+
+  function inputHTML(config, prefix) {
+    if (config.type === 'time') {
+      return '<div class="time-inputs">' +
+        '<input id="' + prefix + 'Min" type="number" min="0" max="20" step="1" inputmode="numeric" placeholder="分">' +
+        '<span class="time-sep">分</span>' +
+        '<input id="' + prefix + 'Sec" type="number" min="0" max="59" step="1" inputmode="numeric" placeholder="秒">' +
+        '<span class="time-sep">秒</span>' +
+      '</div>';
+    }
+var step = config.type === 'decimal' ? '0.1' : '1';
+    return '<input id="' + prefix + 'Value" type="number" min="0" step="' + step + '" inputmode="decimal" placeholder="请输入成绩">' +
+      '<span class="unit">' + config.unit + '</span>';
+  }
+
+  function renderDynamicInput(kind) {
+    var config = kind === 'physical' ? PHYSICAL_PROJECTS[physicalKey] : SKILL_PROJECTS[skillKey];
+    var wrap = kind === 'physical' ? physicalWrap : skillWrap;
+    var label = kind === 'physical' ? physicalLabel : skillLabel;
+    var prefix = kind === 'physical' ? 'physical' : 'skill';
+    label.textContent = projectName(config) + '成绩';
+    wrap.innerHTML = inputHTML(config, prefix);
+    restoreDynamicInput(kind);
+  }
+
+  function getDynamicRaw(kind) {
+    var prefix = kind === 'physical' ? 'physical' : 'skill';
+    var config = kind === 'physical' ? PHYSICAL_PROJECTS[physicalKey] : SKILL_PROJECTS[skillKey];
+    if (config.type === 'time') {
+      return {
+        min: document.getElementById(prefix + 'Min').value,
+sec: document.getElementById(prefix + 'Sec').value
+      };
+    }
+    return { value: document.getElementById(prefix + 'Value').value };
+  }
+
+  function captureCurrentInputs() {
+    var draft = drafts[gender];
+    draft.runMin = runMinInput.value;
+    draft.runSec = runSecInput.value;
+    draft.physical[physicalKey] = getDynamicRaw('physical');
+    draft.skill[skillKey] = getDynamicRaw('skill');
+  }
+
+  function restoreDynamicInput(kind) {
+    var key = kind === 'physical' ? physicalKey : skillKey;
+    var prefix = kind === 'physical' ? 'physical' : 'skill';
+    var draft = drafts[gender][kind][key] || {};
+    var config = kind === 'physical' ? PHYSICAL_PROJECTS[key] : SKILL_PROJECTS[key];
+
+    if (config.type === 'time') {
+      var minEl = document.getElementById(prefix + 'Min');
+      var secEl = document.getElementById(prefix + 'Sec');
+      if (minEl) minEl.value = draft.min || '';
+      if (secEl) secEl.value = draft.sec || '';
+    } else {
+      var valueEl = document.getElementById(prefix + 'Value');
+if (valueEl) valueEl.value = draft.value || '';
+    }
+  }
+
+  function restoreRunInputs() {
+    var draft = drafts[gender];
+    runMinInput.value = draft.runMin || '';
+    runSecInput.value = draft.runSec || '';
+  }
+
+  function setError(el, message) {
+    el.textContent = message || '';
+    el.classList.toggle('show', !!message);
+    var card = el.closest('.card');
+    if (card) {
+      card.querySelectorAll('input').forEach(function (input) {
+        input.classList.toggle('input-invalid', !!message);
+      });
+    }
+  }
+
+  function formatTime(seconds) {
+    var min = Math.floor(seconds / 60);
+    var sec = Math.round(seconds % 60);
+    if (sec === 60) { min += 1; sec = 0; }
+    return min + '′' + String(sec).padStart(2, '0') + '″';
+  }
+
+  function formatDecimal(value) {
+    return (Math.round(value * 10) / 10).toFixed(1);
+  }
+
+  function formatScore(value) {
+    var rounded = Math.round(value * 10) / 10;
+    return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+}
+
+  function readRatio(showError) {
+    var raw = ratioInput.value.trim();
+    var ratio = Number(raw);
+    if (raw === '' || !Number.isFinite(ratio) || ratio < 0 || ratio > 100) {
+      if (showError) {
+        setError(ratioError, '折合比例应填写 0 至 100 之间的百分数。');
+      } else {
+        setError(ratioError, '');
+      }
+      return null;
+    }
+    setError(ratioError, '');
+    return ratio;
+  }
+
+  function updateConversion() {
+    var ratio = readRatio(false);
+    if (ratio === null || lastTotal === null) return;
+    var converted = lastTotal * ratio / 100;
+    var convertedText = formatScore(converted);
+    convertedScore.textContent = convertedText;
+    bottomConverted.textContent = convertedText + ' 分';
+    ratioText.textContent = formatScore(ratio) + '%';
+  }
+
+  function readTime(minId, secId) {
+    var minRaw = document.getElementById(minId).value.trim();
+    var secRaw = document.getElementById(secId).value.trim();
+    if (minRaw === '' || secRaw === '') {
+      return { ok: false, message: '请填写完整的分、秒成绩。' };
+}
+    var min = Number(minRaw);
+    var sec = Number(secRaw);
+    if (!Number.isFinite(min) || !Number.isFinite(sec) || min < 0 || sec < 0) {
+      return { ok: false, message: '时间必须是不小于 0 的数字。' };
+    }
+    if (sec >= 60) {
+      return { ok: false, message: '秒数应在 0 至 59 之间；超过 60 秒请换算成分。' };
+    }
+    return { ok: true, value: min * 60 + sec, display: formatTime(min * 60 + sec) };
+  }
+
+  function readCount(value, unit, floor) {
+    if (value === '' || !Number.isFinite(value) || value < 0) {
+      return { ok: false, message: '请填写有效的' + unit + '成绩。' };
+    }
+    var finalValue = floor ? Math.floor(value) : value;
+    return { ok: true, value: finalValue, display: finalValue + ' ' + unit };
+  }
+
+  function readDecimal(value, unit) {
+    if (value === '' || !Number.isFinite(value) || value < 0) {
+      return { ok: false, message: '请填写有效的' + unit + '成绩。' };
+    }
+    var rounded = Math.round(value * 10) / 10;
+    return { ok: true, value: rounded, display: formatDecimal(rounded) + ' ' + unit };
+}
+
+  function grade(value, thresholds, scores, mode, minimumScore) {
+    for (var i = 0; i < thresholds.length; i++) {
+      if (mode === 'higher' && value >= thresholds[i]) return scores[i];
+      if (mode === 'lower' && value <= thresholds[i]) return scores[i];
+    }
+    return minimumScore;
+  }
+
+  function getProjectThresholds(config) {
+    if (config.both) return config.both;
+    return config[gender];
+  }
+
+  function getProjectScores(config) {
+    if (config.scores) return config.scores[gender];
+    if (config === PHYSICAL_PROJECTS.strength) return PHYSICAL_SCORES;
+    return config.type === 'time' || config.unit === '秒' || config.unit === '米' ? SKILL_SCORES : SKILL_SCORES;
+  }
+
+  function evaluateRun() {
+    setError(runError, '');
+    var result = readTime('runMin', 'runSec');
+    if (!result.ok) {
+      setError(runError, result.message);
+      return null;
+    }
+    var data = RUN_DATA[gender];
+    var score = grade(result.value, data.thresholds, SKILL_SCORES, 'lower', 4);
+    return {
+project: data.name,
+      data: result.display,
+      score: score,
+      max: 40
+    };
+  }
+
+  function evaluateDynamic(kind) {
+    var config = kind === 'physical' ? PHYSICAL_PROJECTS[physicalKey] : SKILL_PROJECTS[skillKey];
+    var errorEl = kind === 'physical' ? physicalError : skillError;
+    setError(errorEl, '');
+
+    var result;
+    if (config.type === 'time') {
+      result = readTime(kind + 'Min', kind + 'Sec');
+    } else if (config.type === 'decimal') {
+      var rawDecimal = document.getElementById(kind + 'Value').value.trim();
+      result = readDecimal(Number(rawDecimal), config.unit);
+    } else {
+      var rawCount = document.getElementById(kind + 'Value').value.trim();
+      result = readCount(Number(rawCount), config.unit, true);
+    }
+
+    if (!result.ok) {
+      setError(errorEl, result.message);
+      return null;
+    }
+
+    var thresholds = getProjectThresholds(config);
+    var scores = config.scores ? config.scores[gender] : (kind === 'physical' ? PHYSICAL_SCORES : SKILL_SCORES);
+var minimum = kind === 'physical' ? 2 : 4;
+    var score = grade(result.value, thresholds, scores, config.mode, minimum);
+
+    return {
+      project: projectName(config),
+      data: result.display,
+      score: score,
+      max: kind === 'physical' ? 20 : 40
+    };
+  }
+
+  function renderResult(items) {
+    var total = items.reduce(function (sum, item) { return sum + item.score; }, 0);
+    lastTotal = total;
+    rawTotal.textContent = total;
+    bottomTotal.textContent = total + ' 分';
+    updateConversion();
+    resultList.innerHTML = items.map(function (item) {
+      return '<div class="result-item">' +
+        '<div class="result-project">' + item.project + '</div>' +
+        '<div class="result-score">' + item.score + ' <small>/ ' + item.max + ' 分</small></div>' +
+        '<div class="result-data">填写成绩：' + item.data + '</div>' +
+      '</div>';
+    }).join('');
+    resultPanel.classList.add('show');
+    setTimeout(function () {
+      resultPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}, 80);
+  }
+
+  genderButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      captureCurrentInputs();
+      gender = btn.dataset.gender;
+      genderButtons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+      runTitle.textContent = RUN_DATA[gender].name;
+      fillSelect(physicalSelect, PHYSICAL_PROJECTS, physicalKey);
+      renderDynamicInput('physical');
+      fillSelect(skillSelect, SKILL_PROJECTS, skillKey);
+      renderDynamicInput('skill');
+      restoreRunInputs();
+      lastTotal = null;
+      resultPanel.classList.remove('show');
+    });
+  });
+
+  ratioInput.addEventListener('input', function () {
+    captureCurrentInputs();
+    updateConversion();
+  });
+
+  document.addEventListener('input', function (event) {
+    if (event.target.closest('.card')) captureCurrentInputs();
+  });
+
+  physicalSelect.addEventListener('change', function () {
+    captureCurrentInputs();
+    physicalKey = physicalSelect.value;
+    renderDynamicInput('physical');
+    setError(physicalError, '');
+  });
+
+  skillSelect.addEventListener('change', function () {
+    captureCurrentInputs();
+    skillKey = skillSelect.value;
+    renderDynamicInput('skill');
+    setError(skillError, '');
+  });
+
+  document.getElementById('calculateBtn').addEventListener('click', function () {
+    captureCurrentInputs();
+    var ratio = readRatio(true);
+    if (ratio === null) {
+      resultPanel.classList.remove('show');
+      return;
+    }
+    var run = evaluateRun();
+    var physical = evaluateDynamic('physical');
+    var skill = evaluateDynamic('skill');
+    if (!run || !physical || !skill) {
+      resultPanel.classList.remove('show');
+      return;
+    }
+    renderResult([run, physical, skill]);
+  });
+
+  fillSelect(physicalSelect, PHYSICAL_PROJECTS, physicalKey);
+  fillSelect(skillSelect, SKILL_PROJECTS, skillKey);
+  renderDynamicInput('physical');
+  renderDynamicInput('skill');
+  restoreRunInputs();
+})();
+</script>
+</body>
+</html>

@@ -48,7 +48,7 @@ body {
   background-image:
     radial-gradient(circle at 20% 30%, rgba(200,200,255,0.3) 0%, transparent 50%),
     radial-gradient(circle at 80% 70%, rgba(200,255,255,0.3) 0%, transparent 50%);
-  background-attachment: fixed;
+background-attachment: fixed;
 }
 .container { max-width: 600px; margin: 0 auto; }
 
@@ -79,7 +79,7 @@ body {
   color: #666;
   cursor: pointer;
   transition: background 0.24s cubic-bezier(0.22,0.9,0.35,1), color 0.24s cubic-bezier(0.22,0.9,0.35,1), transform 0.2s cubic-bezier(0.22,0.9,0.35,1), box-shadow 0.24s cubic-bezier(0.22,0.9,0.35,1), border-color 0.24s;
-  box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+box-shadow: 0 4px 14px rgba(0,0,0,0.04);
 }
 .filter-btn.active {
   background:
@@ -130,7 +130,7 @@ body {
     inset 0 1.5px 0 rgba(255, 255, 255, 1),
     inset 0 -1px 0 rgba(230, 240, 255, 0.6),
     inset 1.5px 0 1px -0.5px rgba(255, 255, 255, 1),
-    inset -1.5px 0 1px -0.5px rgba(255, 255, 255, 0.8),
+inset -1.5px 0 1px -0.5px rgba(255, 255, 255, 0.8),
     inset 0 0 20px rgba(220, 235, 255, 0.5);
   transform: translateY(-1px);
 }
@@ -183,7 +183,7 @@ body.card-animating .stat-item.active .stat-num { color: #3a8bd0 !important; }
 /* ========== 卡片本体 ========== */
 .task-card {
   position: relative;
-  width: 100%;
+width: 100%;
   max-width: 100%;
   background: rgba(255,255,255,0.72);
   backdrop-filter: blur(8px);
@@ -209,7 +209,6 @@ body.card-animating .stat-item.active .stat-num { color: #3a8bd0 !important; }
 .task-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 38px; }
 .task-title { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
 .task-title h3 { font-family: 'FZHei','PingFang SC','Microsoft YaHei',sans-serif; font-size: 0.98rem; color: #1a1a1a; line-height: 1.45; letter-spacing: 0.4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; transition: color 0.24s ease; }
-
 /* ★ 科目图标：深蓝渐变底色 + 内高光 */
 .icon {
   position: relative;
@@ -274,7 +273,6 @@ body.card-animating .stat-item.active .stat-num { color: #3a8bd0 !important; }
 }
 .task-content p { line-height: 1.75; font-size: 0.9rem; margin-bottom: 6px; word-break: break-word; overflow-wrap: break-word; white-space: pre-wrap; }
 .task-content strong, .task-content b { font-family: 'FZHei','PingFang SC','Microsoft YaHei',sans-serif; color: #1a1a1a; }
-
 /* 完成态 */
 .task-card.done {
   background:
@@ -330,7 +328,6 @@ body.card-animating .stat-item.active .stat-num { color: #3a8bd0 !important; }
 /* 提示条 / 页脚 */
 .hint-bar { text-align: center; font-family: 'FZKai','PingFang SC','Microsoft YaHei',sans-serif; font-size: 0.66rem; color: #b5b5b5; letter-spacing: 1px; margin-bottom: 14px; opacity: 0; animation: fadeDown 0.6s cubic-bezier(0.4,0,0.2,1) 0.25s forwards; }
 .footer { margin-top: 30px; text-align: center; font-family: 'FZKai','PingFang SC','Microsoft YaHei',sans-serif; font-size: 0.68rem; letter-spacing: 2px; color: #b5b5b5; opacity: 0; animation: fadeUp 0.6s cubic-bezier(0.4,0,0.2,1) 0.8s forwards; }
-
 /* ========== 关键帧 ========== */
 @keyframes fadeDown { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
@@ -346,7 +343,6 @@ body.card-animating .stat-item.active .stat-num { color: #3a8bd0 !important; }
 }
 .task-card:active .icon { transform: scale(0.9); }
 .task-card.active .icon { transform: rotate(-6deg) scale(1.06); }
-
 /* ========== 小屏适配 ========== */
 @media (max-width: 360px) {
   body { padding: 18px; }
@@ -375,9 +371,9 @@ body.card-animating .stat-item.active .stat-num { color: #3a8bd0 !important; }
           <path d="M15 18l-6-6 6-6"/>
         </svg>
         返回
-      </a>
+</a>
     </div>
-    <div class="subtitle">秋假安排 · 逐项核对</div>
+    <div class="subtitle">元旦假安排 · 逐项核对</div>
     <div class="divider"></div>
   </div>
 
@@ -405,9 +401,7 @@ body.card-animating .stat-item.active .stat-num { color: #3a8bd0 !important; }
   </div>
 
   <div class="hint-bar">轻触展开详情 · 长按标记完成 / 再长按取消</div>
-
-  <!-- ============ 语文 ============ -->
-  <div class="task-card" data-subject="语文">
+<div class="task-card" data-subject="语文">
     <div class="task-header">
       <div class="task-title">
         <div class="icon">
@@ -416,7 +410,7 @@ body.card-animating .stat-item.active .stat-num { color: #3a8bd0 !important; }
             <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
           </svg>
         </div>
-        <h3>秋假作业(二)：基础知识综合</h3>
+        <h3>元旦假语文家庭作业（一）</h3>
       </div>
       <div class="task-meta">
         <span class="subject-tag">语文</span>
@@ -425,7 +419,7 @@ body.card-animating .stat-item.active .stat-num { color: #3a8bd0 !important; }
     </div>
     <div class="task-content">
       <div class="task-content-inner">
-        <p>完成秋假作业（二）基础知识综合。</p>
+        <p>完成元旦假语文家庭作业（一）。</p>
       </div>
     </div>
   </div>
@@ -435,11 +429,11 @@ body.card-animating .stat-item.active .stat-num { color: #3a8bd0 !important; }
       <div class="task-title">
         <div class="icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
             <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
           </svg>
         </div>
-        <h3>秋假作业(三)：文言文对比阅读</h3>
+        <h3>元旦假语文家庭作业（二）</h3>
       </div>
       <div class="task-meta">
         <span class="subject-tag">语文</span>
@@ -448,102 +442,7 @@ body.card-animating .stat-item.active .stat-num { color: #3a8bd0 !important; }
     </div>
     <div class="task-content">
       <div class="task-content-inner">
-        <p>完成秋假作业（三）文言文对比阅读。</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="task-card" data-subject="语文">
-    <div class="task-header">
-      <div class="task-title">
-        <div class="icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-          </svg>
-        </div>
-        <h3>完成《学法大视野》订正</h3>
-      </div>
-      <div class="task-meta">
-        <span class="subject-tag">语文</span>
-        <span class="arrow">&#9660;</span>
-      </div>
-    </div>
-    <div class="task-content">
-      <div class="task-content-inner">
-        <p>订正《学法大视野》。</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="task-card" data-subject="语文">
-    <div class="task-header">
-      <div class="task-title">
-        <div class="icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-          </svg>
-        </div>
-        <h3>默写第三、六单元课内课外古诗词，自批自改</h3>
-      </div>
-      <div class="task-meta">
-        <span class="subject-tag">语文</span>
-        <span class="arrow">&#9660;</span>
-      </div>
-    </div>
-    <div class="task-content">
-      <div class="task-content-inner">
-        <p>默写一遍第三单元、第六单元课内课外古诗词，写完自批自改。</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="task-card" data-subject="语文">
-    <div class="task-header">
-      <div class="task-title">
-        <div class="icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-          </svg>
-        </div>
-        <h3>【选做】秋假作业(一)</h3>
-      </div>
-      <div class="task-meta">
-        <span class="subject-tag">语文</span>
-        <span class="arrow">&#9660;</span>
-      </div>
-    </div>
-    <div class="task-content">
-      <div class="task-content-inner">
-        <p>选做秋假作业（一），自愿完成。</p>
-      </div>
-    </div>
-  </div>
-
-
-  <!-- ============ 数学 ============ -->
-  <div class="task-card" data-subject="数学">
-    <div class="task-header">
-      <div class="task-title">
-        <div class="icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="8.6"/>
-            <path d="M8.4 12.4l2.4 2.4 4.8-5"/>
-            <path d="M8.4 17.4h7.2"/>
-          </svg>
-        </div>
-        <h3>第6期周报</h3>
-      </div>
-      <div class="task-meta">
-        <span class="subject-tag">数学</span>
-        <span class="arrow">&#9660;</span>
-      </div>
-    </div>
-    <div class="task-content">
-      <div class="task-content-inner">
-        <p>完成数学第6期周报。</p>
+        <p>完成元旦假语文家庭作业（二）。</p>
       </div>
     </div>
   </div>
@@ -558,16 +457,16 @@ body.card-animating .stat-item.active .stat-num { color: #3a8bd0 !important; }
             <path d="M8.4 17.4h7.2"/>
           </svg>
         </div>
-        <h3>秋假数学素养训练(一)</h3>
+        <h3>第20期《少年智力开发报》</h3>
       </div>
       <div class="task-meta">
-        <span class="subject-tag">数学</span>
+<span class="subject-tag">数学</span>
         <span class="arrow">&#9660;</span>
       </div>
     </div>
     <div class="task-content">
       <div class="task-content-inner">
-        <p>完成秋假数学素养训练（一）。</p>
+        <p>完成第20期《少年智力开发报》。</p>
       </div>
     </div>
   </div>
@@ -582,7 +481,7 @@ body.card-animating .stat-item.active .stat-num { color: #3a8bd0 !important; }
             <path d="M8.4 17.4h7.2"/>
           </svg>
         </div>
-        <h3>秋假素养训练(二)</h3>
+        <h3>圆的小结与复习（2）学习单</h3>
       </div>
       <div class="task-meta">
         <span class="subject-tag">数学</span>
@@ -591,36 +490,9 @@ body.card-animating .stat-item.active .stat-num { color: #3a8bd0 !important; }
     </div>
     <div class="task-content">
       <div class="task-content-inner">
-        <p>完成秋假素养训练（二）。</p>
+        <p>完成圆的小结与复习（2）学习单。</p>
       </div>
-    </div>
-  </div>
-
-
-  <!-- ============ 英语 ============ -->
-  <div class="task-card" data-subject="英语">
-    <div class="task-header">
-      <div class="task-title">
-        <div class="icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="8.6"/>
-            <path d="M3.6 12h16.8"/>
-            <path d="M12 3.4c2.4 2.7 2.4 14.5 0 17.2"/>
-            <path d="M12 3.4c-2.4 2.7-2.4 14.5 0 17.2"/>
-          </svg>
-        </div>
-        <h3>《学法大视野》P1-85[Unit6 Section A(1a-2d)]</h3>
-      </div>
-      <div class="task-meta">
-        <span class="subject-tag">英语</span>
-        <span class="arrow">&#9660;</span>
-      </div>
-    </div>
-    <div class="task-content">
-      <div class="task-content-inner">
-        <p>完成《学法大视野》P1-85[Unit6 Section A(1a-2d)]。</p>
-      </div>
-    </div>
+</div>
   </div>
 
   <div class="task-card" data-subject="英语">
@@ -634,7 +506,7 @@ body.card-animating .stat-item.active .stat-num { color: #3a8bd0 !important; }
             <path d="M12 3.4c-2.4 2.7-2.4 14.5 0 17.2"/>
           </svg>
         </div>
-        <h3>第8期(Unit 5)灰色周报第2、3版</h3>
+        <h3>第12期（Unit 8）灰色周报第2、3版</h3>
       </div>
       <div class="task-meta">
         <span class="subject-tag">英语</span>
@@ -643,7 +515,32 @@ body.card-animating .stat-item.active .stat-num { color: #3a8bd0 !important; }
     </div>
     <div class="task-content">
       <div class="task-content-inner">
-        <p>完成第8期(Unit 5)灰色周报第2、3版。</p>
+        <p>完成第12期（Unit 8）灰色周报第2、3版。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="task-card" data-subject="英语">
+    <div class="task-header">
+      <div class="task-title">
+        <div class="icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.6"/>
+            <path d="M3.6 12h16.8"/>
+            <path d="M12 3.4c2.4 2.7 2.4 14.5 0 17.2"/>
+            <path d="M12 3.4c-2.4 2.7-2.4 14.5 0 17.2"/>
+          </svg>
+        </div>
+        <h3>No. 6（Unit 3 Section A）学习单</h3>
+      </div>
+      <div class="task-meta">
+        <span class="subject-tag">英语</span>
+        <span class="arrow">&#9660;</span>
+      </div>
+    </div>
+    <div class="task-content">
+      <div class="task-content-inner">
+        <p>完成 No. 6（Unit 3 Section A）学习单。</p>
       </div>
     </div>
   </div>
@@ -653,13 +550,13 @@ body.card-animating .stat-item.active .stat-num { color: #3a8bd0 !important; }
       <div class="task-title">
         <div class="icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="8.6"/>
+<circle cx="12" cy="12" r="8.6"/>
             <path d="M3.6 12h16.8"/>
             <path d="M12 3.4c2.4 2.7 2.4 14.5 0 17.2"/>
             <path d="M12 3.4c-2.4 2.7-2.4 14.5 0 17.2"/>
           </svg>
         </div>
-        <h3>第6期(Units 3-4)能力提升小白卷</h3>
+        <h3>No. 7（Unit 3 Section B）学习单（只写背面）</h3>
       </div>
       <div class="task-meta">
         <span class="subject-tag">英语</span>
@@ -668,64 +565,12 @@ body.card-animating .stat-item.active .stat-num { color: #3a8bd0 !important; }
     </div>
     <div class="task-content">
       <div class="task-content-inner">
-        <p>完成第6期(Units 3-4)能力提升小白卷。</p>
+        <p>完成 No. 7（Unit 3 Section B）学习单，只写背面。</p>
       </div>
     </div>
   </div>
 
-  <div class="task-card" data-subject="英语">
-    <div class="task-header">
-      <div class="task-title">
-        <div class="icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="8.6"/>
-            <path d="M3.6 12h16.8"/>
-            <path d="M12 3.4c2.4 2.7 2.4 14.5 0 17.2"/>
-            <path d="M12 3.4c-2.4 2.7-2.4 14.5 0 17.2"/>
-          </svg>
-        </div>
-        <h3>第8期(Unit 5)能力提升小白卷</h3>
-      </div>
-      <div class="task-meta">
-        <span class="subject-tag">英语</span>
-        <span class="arrow">&#9660;</span>
-      </div>
-    </div>
-    <div class="task-content">
-      <div class="task-content-inner">
-        <p>完成第8期(Unit 5)能力提升小白卷。</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="task-card" data-subject="英语">
-    <div class="task-header">
-      <div class="task-title">
-        <div class="icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="8.6"/>
-            <path d="M3.6 12h16.8"/>
-            <path d="M12 3.4c2.4 2.7 2.4 14.5 0 17.2"/>
-            <path d="M12 3.4c-2.4 2.7-2.4 14.5 0 17.2"/>
-          </svg>
-        </div>
-        <h3>准备一篇“我最敬佩的人”作文</h3>
-      </div>
-      <div class="task-meta">
-        <span class="subject-tag">英语</span>
-        <span class="arrow">&#9660;</span>
-      </div>
-    </div>
-    <div class="task-content">
-      <div class="task-content-inner">
-        <p>准备一篇题为“我最敬佩的人”英语作文。</p>
-      </div>
-    </div>
-  </div>
-
-
-  <!-- ============ 历史 ============ -->
-  <div class="task-card" data-subject="历史">
+  <div class="task-card" data-subject="世界历史">
     <div class="task-header">
       <div class="task-title">
         <div class="icon">
@@ -734,145 +579,19 @@ body.card-animating .stat-item.active .stat-num { color: #3a8bd0 !important; }
             <path d="M3.6 12h16.8"/>
             <path d="M12 3.4v17.2"/>
             <path d="M5.4 6.6c3.6 2.6 9.6 2.6 13.2 0"/>
-            <path d="M5.4 17.4c3.6-2.6 9.6-2.6 13.2 0"/>
+<path d="M5.4 17.4c3.6-2.6 9.6-2.6 13.2 0"/>
           </svg>
         </div>
-        <h3>《同步优学 金学典》P129-134</h3>
+        <h3>2025年下学期九年级期末学业质量监测试卷·历史</h3>
       </div>
       <div class="task-meta">
-        <span class="subject-tag">历史</span>
+        <span class="subject-tag">世界历史</span>
         <span class="arrow">&#9660;</span>
       </div>
     </div>
     <div class="task-content">
       <div class="task-content-inner">
-        <p>《同步优学 金学典》P129-134，期末综合评价(一)，考试题按期末综合评价(一)(二)这两套试卷出。</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="task-card" data-subject="历史">
-    <div class="task-header">
-      <div class="task-title">
-        <div class="icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="8.6"/>
-            <path d="M3.6 12h16.8"/>
-            <path d="M12 3.4v17.2"/>
-            <path d="M5.4 6.6c3.6 2.6 9.6 2.6 13.2 0"/>
-            <path d="M5.4 17.4c3.6-2.6 9.6-2.6 13.2 0"/>
-          </svg>
-        </div>
-        <h3>《同步优学 金学典》P135-140</h3>
-      </div>
-      <div class="task-meta">
-        <span class="subject-tag">历史</span>
-        <span class="arrow">&#9660;</span>
-      </div>
-    </div>
-    <div class="task-content">
-      <div class="task-content-inner">
-        <p>《同步优学 金学典》P135-140，期末综合评价(二)，考试题按期末综合评价(一)(二)这两套试卷出。</p>
-      </div>
-    </div>
-  </div>
-
-
-  <!-- ============ 道德与法治 ============ -->
-  <div class="task-card" data-subject="道德与法治">
-    <div class="task-header">
-      <div class="task-title">
-        <div class="icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l4.414 4.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2z"/>
-          </svg>
-        </div>
-        <h3>《学法大视野》P29-32</h3>
-      </div>
-      <div class="task-meta">
-        <span class="subject-tag">道德与法治</span>
-        <span class="arrow">&#9660;</span>
-      </div>
-    </div>
-    <div class="task-content">
-      <div class="task-content-inner">
-        <p>完成《学法大视野》P29-32（第一单元复习整合）。</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="task-card" data-subject="道德与法治">
-    <div class="task-header">
-      <div class="task-title">
-        <div class="icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l4.414 4.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2z"/>
-          </svg>
-        </div>
-        <h3>《学法大视野》P73-75</h3>
-      </div>
-      <div class="task-meta">
-        <span class="subject-tag">道德与法治</span>
-        <span class="arrow">&#9660;</span>
-      </div>
-    </div>
-    <div class="task-content">
-      <div class="task-content-inner">
-        <p>完成《学法大视野》P73-75（第二单元复习整合）。</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="task-card" data-subject="道德与法治">
-    <div class="task-header">
-      <div class="task-title">
-        <div class="icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l4.414 4.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2z"/>
-          </svg>
-        </div>
-        <h3>背诵九上1-2单元复习清单</h3>
-      </div>
-      <div class="task-meta">
-        <span class="subject-tag">道德与法治</span>
-        <span class="arrow">&#9660;</span>
-      </div>
-    </div>
-    <div class="task-content">
-      <div class="task-content-inner">
-        <p>把“九上1-2单元复习清单”背完。</p>
-      </div>
-    </div>
-  </div>
-
-
-  <!-- ============ 物理 ============ -->
-  <div class="task-card" data-subject="物理">
-    <div class="task-header">
-      <div class="task-title">
-        <div class="icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="2.2"/>
-            <path d="M12 3.4v3"/>
-            <path d="M12 17.6v3"/>
-            <path d="M3.4 12h3"/>
-            <path d="M17.6 12h3"/>
-            <path d="M5.9 5.9l2.1 2.1"/>
-            <path d="M16 16l2.1 2.1"/>
-            <path d="M18.1 5.9L16 8"/>
-            <path d="M8 16l-2.1 2.1"/>
-          </svg>
-        </div>
-        <h3>《同步优学 金学典》写到P73</h3>
-      </div>
-      <div class="task-meta">
-        <span class="subject-tag">物理</span>
-        <span class="arrow">&#9660;</span>
-      </div>
-    </div>
-    <div class="task-content">
-      <div class="task-content-inner">
-        <p>《同步优学 金学典》写到P73（欧姆定律在串、并联电路中的应用），组长需要批改。</p>
+        <p>完成[攸县期末考试试卷]2025年下学期九年级期末学业质量监测试卷·历史。</p>
       </div>
     </div>
   </div>
@@ -883,17 +602,11 @@ body.card-animating .stat-item.active .stat-num { color: #3a8bd0 !important; }
         <div class="icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="2.2"/>
-            <path d="M12 3.4v3"/>
-            <path d="M12 17.6v3"/>
-            <path d="M3.4 12h3"/>
-            <path d="M17.6 12h3"/>
-            <path d="M5.9 5.9l2.1 2.1"/>
-            <path d="M16 16l2.1 2.1"/>
-            <path d="M18.1 5.9L16 8"/>
-            <path d="M8 16l-2.1 2.1"/>
-          </svg>
+            <path d="M12 3.4v3"/><path d="M12 17.6v3"/><path d="M3.4 12h3"/><path d="M17.6 12h3"/>
+            <path d="M5.9 5.9l2.1 2.1"/><path d="M16 16l2.1 2.1"/><path d="M18.1 5.9L16 8"/><path d="M8 16l-2.1 2.1"/>
+</svg>
         </div>
-        <h3>《同步优学 金学典》写到P128</h3>
+        <h3>期末质量评估</h3>
       </div>
       <div class="task-meta">
         <span class="subject-tag">物理</span>
@@ -902,93 +615,7 @@ body.card-animating .stat-item.active .stat-num { color: #3a8bd0 !important; }
     </div>
     <div class="task-content">
       <div class="task-content-inner">
-        <p>《同步优学 金学典》写到P128（第十七章巩固练习），组长需要批改。</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="task-card" data-subject="物理">
-    <div class="task-header">
-      <div class="task-title">
-        <div class="icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="2.2"/>
-            <path d="M12 3.4v3"/>
-            <path d="M12 17.6v3"/>
-            <path d="M3.4 12h3"/>
-            <path d="M17.6 12h3"/>
-            <path d="M5.9 5.9l2.1 2.1"/>
-            <path d="M16 16l2.1 2.1"/>
-            <path d="M18.1 5.9L16 8"/>
-            <path d="M8 16l-2.1 2.1"/>
-          </svg>
-        </div>
-        <h3>卷⑨ 第十七章基础诊断卷(A卷)</h3>
-      </div>
-      <div class="task-meta">
-        <span class="subject-tag">物理</span>
-        <span class="arrow">&#9660;</span>
-      </div>
-    </div>
-    <div class="task-content">
-      <div class="task-content-inner">
-        <p>完成卷⑨ 第十七章基础诊断卷(A卷)。</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="task-card" data-subject="物理">
-    <div class="task-header">
-      <div class="task-title">
-        <div class="icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="2.2"/>
-            <path d="M12 3.4v3"/>
-            <path d="M12 17.6v3"/>
-            <path d="M3.4 12h3"/>
-            <path d="M17.6 12h3"/>
-            <path d="M5.9 5.9l2.1 2.1"/>
-            <path d="M16 16l2.1 2.1"/>
-            <path d="M18.1 5.9L16 8"/>
-            <path d="M8 16l-2.1 2.1"/>
-          </svg>
-        </div>
-        <h3>假期至少看一遍物理书</h3>
-      </div>
-      <div class="task-meta">
-        <span class="subject-tag">物理</span>
-        <span class="arrow">&#9660;</span>
-      </div>
-    </div>
-    <div class="task-content">
-      <div class="task-content-inner">
-        <p>秋假期间至少通读一遍物理课本。</p>
-      </div>
-    </div>
-  </div>
-
-
-  <!-- ============ 化学 ============ -->
-  <div class="task-card" data-subject="化学">
-    <div class="task-header">
-      <div class="task-title">
-        <div class="icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M10 3.4v6.2L5.2 17.8a2 2 0 0 0 1.7 3H17a2 2 0 0 0 1.7-3L14 9.6V3.4"/>
-            <path d="M8.6 3.4h6.8"/>
-            <path d="M7.6 13.4h8.8"/>
-          </svg>
-        </div>
-        <h3>《能力培养与测试(精编版)》P1-84</h3>
-      </div>
-      <div class="task-meta">
-        <span class="subject-tag">化学</span>
-        <span class="arrow">&#9660;</span>
-      </div>
-    </div>
-    <div class="task-content">
-      <div class="task-content-inner">
-        <p>《能力培养与测试(精编版)》P1-84[第六单元 课题2 碳的氧化物  课时1  二氧化碳对生活和环境的影响、一氧化碳]。</p>
+        <p>完成期末质量评估。</p>
       </div>
     </div>
   </div>
@@ -999,48 +626,22 @@ body.card-animating .stat-item.active .stat-num { color: #3a8bd0 !important; }
         <div class="icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M10 3.4v6.2L5.2 17.8a2 2 0 0 0 1.7 3H17a2 2 0 0 0 1.7-3L14 9.6V3.4"/>
-            <path d="M8.6 3.4h6.8"/>
-            <path d="M7.6 13.4h8.8"/>
+            <path d="M8.6 3.4h6.8"/><path d="M7.6 13.4h8.8"/>
           </svg>
         </div>
-        <h3>卷⑨ 第五单元基础诊断卷(A卷)</h3>
+        <h3>2026年下学期化学期末模拟试卷2</h3>
       </div>
       <div class="task-meta">
         <span class="subject-tag">化学</span>
         <span class="arrow">&#9660;</span>
       </div>
     </div>
-    <div class="task-content">
+<div class="task-content">
       <div class="task-content-inner">
-        <p>完成卷⑨ 第五单元基础诊断卷(A卷)。</p>
+        <p>完成2026年下学期化学期末模拟试卷2。</p>
       </div>
     </div>
   </div>
-
-  <div class="task-card" data-subject="化学">
-    <div class="task-header">
-      <div class="task-title">
-        <div class="icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M10 3.4v6.2L5.2 17.8a2 2 0 0 0 1.7 3H17a2 2 0 0 0 1.7-3L14 9.6V3.4"/>
-            <path d="M8.6 3.4h6.8"/>
-            <path d="M7.6 13.4h8.8"/>
-          </svg>
-        </div>
-        <h3>自主复习</h3>
-      </div>
-      <div class="task-meta">
-        <span class="subject-tag">化学</span>
-        <span class="arrow">&#9660;</span>
-      </div>
-    </div>
-    <div class="task-content">
-      <div class="task-content-inner">
-        <p>自主复习化学前面内容。</p>
-      </div>
-    </div>
-  </div>
-
 
   <!-- ============ 注意事项 ============ -->
   <div class="task-card notice-card" data-subject="注意事项">
@@ -1065,11 +666,11 @@ body.card-animating .stat-item.active .stat-num { color: #3a8bd0 !important; }
         <div class="notice-content">
           <div class="notice-item">
             <div class="notice-dot">1</div>
-            <div class="notice-text"><strong>【期中综合素养测试】</strong> 2026年11月19日开始期中综合素养测试，考察科目有语文、数学、英语、道德与法治、世界历史、物理、化学、体育与健康，请复习。</div>
+<div class="notice-text"><strong>【中考报名】</strong> 请各位同学在元旦假后带身份证返校，进行中考报名。</div>
           </div>
           <div class="notice-item">
             <div class="notice-dot">2</div>
-            <div class="notice-text">作业清单仅供参考，如有错误望指出。</div>
+            <div class="notice-text">作业清单仅供参考，如有错误之处敬请谅解。</div>
           </div>
         </div>
       </div>
@@ -1078,7 +679,7 @@ body.card-animating .stat-item.active .stat-num { color: #3a8bd0 !important; }
 
 
   <!-- ============ 页脚 ============ -->
-  <div class="footer">孤鸿组 · 秋假作业清单</div>
+  <div class="footer">孤鸿组 · 元旦假作业清单</div>
 
 </div>
 
@@ -1097,7 +698,7 @@ body.card-animating .stat-item.active .stat-num { color: #3a8bd0 !important; }
     badge.className = 'check-badge';
     var svg = document.createElementNS(SVG_NS, 'svg');
     svg.setAttribute('viewBox', '0 0 24 24');
-    svg.setAttribute('aria-hidden', 'true');
+svg.setAttribute('aria-hidden', 'true');
     var path = document.createElementNS(SVG_NS, 'path');
     path.setAttribute('d', 'M5.5 12.6l4.2 4.2 8.8-9');
     svg.appendChild(path);
@@ -1123,7 +724,7 @@ body.card-animating .stat-item.active .stat-num { color: #3a8bd0 !important; }
   /* ============================================================
      3. 滚动方向感知
      ============================================================ */
-  var scrollDir = 'down';
+var scrollDir = 'down';
   var lastScrollY = window.scrollY;
   window.addEventListener('scroll', function () {
     var current = window.scrollY;
@@ -1149,7 +750,7 @@ body.card-animating .stat-item.active .stat-num { color: #3a8bd0 !important; }
         }
       });
     }, { threshold: 0.05, rootMargin: '0px 0px -30px 0px' });
-    allCards.forEach(function (card) { io.observe(card); });
+allCards.forEach(function (card) { io.observe(card); });
   } else {
     allCards.forEach(function (card) { card.classList.add('reveal'); });
   }
@@ -1175,7 +776,7 @@ body.card-animating .stat-item.active .stat-num { color: #3a8bd0 !important; }
   var STORE_KEY = 'guhong_work_v4';
 
   function loadStorage() { try { var raw = localStorage.getItem(STORE_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
-  function saveStorage(data) { try { localStorage.setItem(STORE_KEY, JSON.stringify(data)); } catch (e) {} }
+function saveStorage(data) { try { localStorage.setItem(STORE_KEY, JSON.stringify(data)); } catch (e) {} }
 
   var stored = loadStorage();
   var doneSet = [];
@@ -1200,7 +801,7 @@ body.card-animating .stat-item.active .stat-num { color: #3a8bd0 !important; }
     statLeft.textContent = Math.max(0, checkCards.length - doneSet.length);
   }
   function applyDoneState(card, isDone) { card.classList.toggle('done', !!isDone); card.setAttribute('aria-checked', isDone ? 'true' : 'false'); }
-  function saveData() { saveStorage({ hash: currentHash, done: doneSet, filter: currentFilter }); }
+function saveData() { saveStorage({ hash: currentHash, done: doneSet, filter: currentFilter }); }
 
   /* ============================================================
      6. 完成状态切换
@@ -1225,7 +826,7 @@ body.card-animating .stat-item.active .stat-num { color: #3a8bd0 !important; }
   /* ============================================================
      7. 视图切换：FLIP 动画（缩短时长、更跟手的缓动、更小的错开延迟）
      ============================================================ */
-  var animTimer = null;
+var animTimer = null;
 
   function markAnimating(duration) {
     document.body.classList.add('card-animating');
@@ -1262,7 +863,7 @@ body.card-animating .stat-item.active .stat-num { color: #3a8bd0 !important; }
   }
 
   function applyFilterInstant() {
-    allCards.forEach(function (card) {
+allCards.forEach(function (card) {
       setCardVisibleNow(card, shouldShowCard(card));
     });
   }
@@ -1296,7 +897,7 @@ body.card-animating .stat-item.active .stat-num { color: #3a8bd0 !important; }
 
     /* 3. FLIP */
     var flips = [];
-    allCards.forEach(function (card) {
+allCards.forEach(function (card) {
       if (!isCardVisible(card)) return;
       if (!oldTops.has(card)) return;
       var oldTop = oldTops.get(card);
@@ -1328,7 +929,7 @@ body.card-animating .stat-item.active .stat-num { color: #3a8bd0 !important; }
         var delay = i * STEP;
         setTimeout(function () {
           w.style.transition = 'opacity 0.22s cubic-bezier(0.22,0.9,0.35,1), transform 0.3s cubic-bezier(0.22,0.9,0.35,1)';
-          w.style.opacity = '1';
+w.style.opacity = '1';
           w.style.transform = '';
         }, delay);
       });
@@ -1358,7 +959,7 @@ body.card-animating .stat-item.active .stat-num { color: #3a8bd0 !important; }
   function syncFilterUI() {
     filterBtns.forEach(function (b) { b.classList.toggle('active', b.dataset.filter === currentFilter); });
     statItems.forEach(function (s) { s.classList.toggle('active', s.dataset.filter === currentFilter); });
-  }
+}
   function setFilter(mode) {
     if (currentFilter === mode) { syncFilterUI(); return; }
     currentFilter = mode;
@@ -1387,7 +988,7 @@ body.card-animating .stat-item.active .stat-num { color: #3a8bd0 !important; }
   document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 
   allCards.forEach(function (card) {
-    var checkable = !isNotice(card);
+var checkable = !isNotice(card);
     var pressTimer = null;
     var startX = 0, startY = 0;
     var pointerId = null;
@@ -1420,8 +1021,7 @@ body.card-animating .stat-item.active .stat-num { color: #3a8bd0 !important; }
       startY = e.clientY;
 
       try { card.setPointerCapture(e.pointerId); } catch (err) {}
-
-      if (!checkable) return;
+if (!checkable) return;
 
       clearPress();
       pressTimer = setTimeout(function () {
