@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>孤鸿组 · 学习资料中心</title>
-<!-- 只预加载真正首屏就要用到的2个字体：全局FZShuSong + 倒计时数字XITS‑Bold -->
+<!-- 只预加载真正首屏就要用到的2个字体：全局FZShuSong + 倒计时数字XITS-Bold -->
 <link rel="preload" href="./fonts/方正书宋简体.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./fonts/XITS-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -32,9 +32,9 @@
   font-display: swap;
 }
 /* ❗ FZFangSong页面完全未使用，直接删除 @font‑face */
-/* 倒计时数字专用粗体字体 XITS‑Bold */
+/* 倒计时数字专用粗体字体 XITS-Bold */
 @font-face {
-  font-family: "XITS‑Bold";
+  font-family: "XITS-Bold";
   src: url("./fonts/XITS-Bold.woff2") format("woff2");
   font-weight: bold;
   font-style: normal;
@@ -59,10 +59,12 @@
   font-family: 'FZKai','PingFang SC','Microsoft YaHei',sans-serif;
 }
 .font-xitsbold {
-  font-family: 'XITS‑Bold',serif;
+  font-family: 'XITS-Bold',serif;
 }
 
   body {
+    position: relative;
+    isolation: isolate;
     background: #f0f2f5;
     min-height: 100vh;
     display: flex;
@@ -72,12 +74,264 @@
     padding: 24px;
     background-image:
       radial-gradient(circle at 20% 30%, rgba(200, 200, 255, 0.3) 0%, transparent 50%),
-      radial-gradient(circle at 80% 70%, rgba(200, 255, 255, 0.3) 0%, transparent 50%);
-background-attachment: fixed;
+radial-gradient(circle at 80% 70%, rgba(200, 255, 255, 0.3) 0%, transparent 50%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+  }
+  body::before,
+  body::after {
+    content: "";
+    position: fixed;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.55s ease;
+  }
+  body::before {
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(22, 55, 93, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(22, 55, 93, 0.055) 1px, transparent 1px);
+    background-size: 42px 42px;
+    -webkit-mask-image: radial-gradient(circle at 72% 38%, #000 0%, transparent 72%);
+    mask-image: radial-gradient(circle at 72% 38%, #000 0%, transparent 72%);
+  }
+  body::after {
+    width: min(46vmax, 680px);
+    aspect-ratio: 1;
+    right: -20vmax;
+    top: -24vmax;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle, rgba(91, 155, 213, 0.22) 0%, rgba(91, 155, 213, 0.08) 38%, transparent 68%);
   }
   .container {
+    position: relative;
+z-index: 1;
     width: 100%;
     max-width: 420px;
+  }
+
+  /* ========== 横竖屏切换过渡层 ========== */
+  .rotation-curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      linear-gradient(135deg, rgba(244, 247, 249, 0.94), rgba(219, 235, 250, 0.94));
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.32s ease, visibility 0.32s ease;
+  }
+  .rotation-curtain::before {
+    content: "";
+    position: absolute;
+    inset: 18px;
+    border: 1px solid rgba(22, 55, 93, 0.14);
+    border-radius: 28px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
+  }
+  body.is-rotating .rotation-curtain {
+    opacity: 1;
+    visibility: visible;
+  }
+  .rotation-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+gap: 14px;
+    text-align: center;
+  }
+  .rotate-device {
+    width: 76px;
+    height: 76px;
+    display: grid;
+    place-items: center;
+    border-radius: 24px;
+    color: #16375d;
+    background: rgba(255,255,255,.66);
+    border: 1px solid rgba(255,255,255,.9);
+    box-shadow: 0 16px 42px rgba(22,55,93,.14), inset 0 1px 0 #fff;
+    animation: device-turn 0.92s cubic-bezier(.22,1,.36,1) both;
+  }
+  .rotate-device svg {
+    width: 38px;
+    height: 38px;
+  }
+  .rotation-title {
+    font-family: 'FZHei', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: #16375d;
+  }
+  .rotation-sub {
+    font-family: 'FZKai', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: rgba(22,55,93,.62);
+  }
+  @keyframes device-turn {
+    0% { transform: rotate(0deg) scale(.86); opacity: .2; }
+    48% { transform: rotate(90deg) scale(1.08); opacity: 1; }
+    100% { transform: rotate(90deg) scale(1); opacity: 1; }
+}
+
+  /* ========== 横屏学习驾驶舱 ========== */
+  @media (orientation: landscape) and (pointer: coarse),
+         (orientation: landscape) and (max-height: 520px) {
+    body {
+      justify-content: flex-start;
+      padding: clamp(12px, 2vw, 26px);
+      overflow-y: auto;
+    }
+    body::before,
+    body::after { opacity: 1; }
+    .container {
+      max-width: 1180px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: minmax(205px, 0.76fr) minmax(0, 1.34fr);
+      grid-template-areas:
+        "hero menu"
+        "countdown menu"
+        "footer menu";
+      gap: clamp(12px, 1.6vw, 22px) clamp(16px, 2.2vw, 28px);
+      align-items: stretch;
+    }
+    .header {
+      grid-area: hero;
+      text-align: left;
+      margin: 0;
+      align-self: end;
+    }
+    .logo {
+      font-size: clamp(1.72rem, 3.2vw, 2.75rem);
+      letter-spacing: clamp(2px, .45vw, 5px);
+    }
+    .subtitle {
+      margin-top: 8px;
+      font-size: clamp(.72rem, 1vw, .84rem);
+      letter-spacing: clamp(3px, .7vw, 6px);
+text-indent: clamp(3px, .7vw, 6px);
+    }
+    .divider {
+      width: clamp(30px, 4vw, 44px);
+      margin: 12px 0 0;
+    }
+    .countdown {
+      grid-area: countdown;
+      margin: 0;
+      gap: 10px;
+      align-self: start;
+    }
+    .cd-card {
+      min-height: 0;
+      padding: clamp(12px, 1.4vw, 18px) clamp(14px, 1.5vw, 22px);
+      border-radius: clamp(17px, 1.7vw, 24px);
+    }
+    .cd-label { margin-bottom: 3px; }
+    .cd-value { font-size: clamp(.92rem, 1.15vw, 1.08rem); }
+    .cd-num { font-size: clamp(1.28rem, 2vw, 1.62rem); }
+    .cd-hint { margin-top: 4px; }
+    .menu {
+      grid-area: menu;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(228px, 1fr));
+      gap: clamp(10px, 1.25vw, 16px);
+      align-content: center;
+    }
+    .glass-card {
+      padding: clamp(13px, 1.5vw, 20px) clamp(15px, 1.7vw, 24px);
+      border-radius: clamp(17px, 1.8vw, 24px);
+      gap: clamp(12px, 1.4vw, 18px);
+    }
+    .icon {
+      width: clamp(40px, 4.2vw, 48px);
+height: clamp(40px, 4.2vw, 48px);
+      border-radius: clamp(13px, 1.3vw, 16px);
+    }
+    .icon svg {
+      width: clamp(20px, 2.1vw, 23px);
+      height: clamp(20px, 2.1vw, 23px);
+    }
+    .card-text h2 {
+      font-size: clamp(1.02rem, 1.35vw, 1.2rem);
+      letter-spacing: .6px;
+    }
+    .card-text p {
+      margin-top: 4px;
+      font-size: clamp(.72rem, .9vw, .82rem);
+    }
+    .footer {
+      grid-area: footer;
+      margin: 0;
+      text-align: left;
+      align-self: end;
+      font-size: .68rem;
+    }
+    body.landscape-enter .header,
+    body.landscape-enter .countdown,
+    body.landscape-enter .menu,
+    body.landscape-enter .footer {
+      animation: landscape-rise .68s cubic-bezier(.22, 1, .36, 1) both;
+    }
+    body.landscape-enter .countdown { animation-delay: .08s; }
+    body.landscape-enter .menu { animation-delay: .16s; }
+    body.landscape-enter .footer { animation-delay: .26s; }
+    body.landscape-enter .menu .glass-card:nth-child(1) { animation: landscape-card .58s cubic-bezier(.22,1,.36,1) .22s both; }
+body.landscape-enter .menu .glass-card:nth-child(2) { animation: landscape-card .58s cubic-bezier(.22,1,.36,1) .29s both; }
+    body.landscape-enter .menu .glass-card:nth-child(3) { animation: landscape-card .58s cubic-bezier(.22,1,.36,1) .36s both; }
+    @keyframes landscape-rise {
+      from { opacity: 0; transform: translateY(22px) scale(.985); filter: blur(5px); }
+      to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+    @keyframes landscape-card {
+      from { opacity: 0; transform: translateX(24px) scale(.97); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+  }
+
+  /* 平板横屏：宽度充足时把功能入口固定为两列 */
+  @media (orientation: landscape) and (pointer: coarse) and (min-width: 900px) and (min-height: 600px) {
+    .container {
+      grid-template-columns: minmax(300px, .82fr) minmax(0, 1.42fr);
+      gap: clamp(22px, 2.6vw, 34px);
+    }
+    .menu {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* 手机横屏高度有限：压缩留白，优先保证三个入口可见 */
+@media (orientation: landscape) and (max-height: 460px) {
+    body { padding: 10px 16px; }
+    .container { gap: 10px 18px; }
+    .logo { font-size: 1.62rem; }
+    .subtitle { margin-top: 5px; }
+    .divider { margin-top: 8px; }
+    .cd-card { min-height: 68px; padding: 10px 14px; }
+    .cd-label { font-size: .66rem; }
+    .cd-hint { display: none; }
+    .glass-card { padding: 11px 14px; }
+    .card-text p { margin-top: 2px; }
+    .footer { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
   .header {
     text-align: center;
@@ -94,7 +348,7 @@ background-attachment: fixed;
     margin-top: 12px;
     font-size: 0.78rem;
     letter-spacing: 6px;
-    color: #9a9a9a;
+color: #9a9a9a;
     text-indent: 6px;
   }
   .divider {
@@ -135,7 +389,7 @@ background-attachment: fixed;
   .cd-label {
     font-size: 0.72rem;
     letter-spacing: 1.6px;
-    color: #9a9a9a;
+color: #9a9a9a;
     margin-bottom: 5px;
   }
   .cd-value {
@@ -145,7 +399,7 @@ background-attachment: fixed;
     line-height: 1.35;
   }
   .cd-num {
-    font-family: 'XITS‑Bold', serif;
+    font-family: 'XITS-Bold', serif;
     font-size: 1.55rem;
     letter-spacing: -0.01em;
     font-variant-numeric: tabular-nums;
@@ -179,7 +433,7 @@ color: inherit;
       0 8px 32px rgba(0, 0, 0, 0.04),
       inset 0 1px 0 rgba(255, 255, 255, 0.9),
       inset 0 -1px 0 rgba(255, 255, 255, 0.4);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
   .glass-card:active {
     transform: scale(0.97);
@@ -224,7 +478,7 @@ display: block;
     font-size: 0.78rem;
     color: #9a9a9a;
     letter-spacing: 0.5px;
-  }
+}
   .arrow {
     flex-shrink: 0;
     font-size: 1rem;
@@ -264,8 +518,9 @@ display: block;
       box-shadow:
         0 12px 40px rgba(0, 0, 0, 0.07),
         inset 0 1px 0 rgba(255, 255, 255, 1),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.45);
+inset 0 -1px 0 rgba(255, 255, 255, 0.45);
     }
+  }
   @media (max-width: 360px) {
     .logo {
       font-size: 2rem;
@@ -287,9 +542,1740 @@ display: block;
       font-size: 1.35rem;
     }
   }
+
+  /* ========== 横屏最终布局层：置于基础样式之后，避免被竖屏规则覆盖 ========== */
+  @media (orientation: landscape) and (pointer: coarse),
+         (orientation: landscape) and (max-height: 520px) {
+    body {
+      justify-content: flex-start;
+      padding: clamp(12px, 2vw, 26px);
+      overflow-y: auto;
+    }
+    body::before,
+    body::after { opacity: 1; }
+    body .container {
+      max-width: 1180px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: minmax(205px, .76fr) minmax(0, 1.34fr);
+      grid-template-areas:
+        "hero menu"
+        "countdown menu"
+        "notice menu"
+        "footer menu";
+gap: clamp(12px, 1.6vw, 22px) clamp(16px, 2.2vw, 28px);
+      align-items: stretch;
+    }
+    body .exam-notice {
+      grid-area: notice;
+      margin: 0;
+      text-align: left;
+      font-size: clamp(.68rem, .9vw, .76rem);
+      line-height: 1.65;
+      align-self: start;
+    }
+    body .header {
+      grid-area: hero;
+      text-align: left;
+      margin-bottom: 0;
+      align-self: end;
+    }
+    body .logo {
+      font-size: clamp(1.72rem, 3.2vw, 2.75rem);
+      letter-spacing: clamp(2px, .45vw, 5px);
+    }
+    body .subtitle {
+      margin-top: 8px;
+      font-size: clamp(.72rem, 1vw, .84rem);
+      letter-spacing: clamp(3px, .7vw, 6px);
+      text-indent: clamp(3px, .7vw, 6px);
+    }
+    body .divider {
+      width: clamp(30px, 4vw, 44px);
+      margin: 12px 0 0;
+    }
+    body .countdown {
+      grid-area: countdown;
+      margin-bottom: 0;
+      gap: 10px;
+      align-self: start;
+    }
+    body .cd-card {
+      min-height: 0;
+      padding: clamp(12px, 1.4vw, 18px) clamp(14px, 1.5vw, 22px);
+border-radius: clamp(17px, 1.7vw, 24px);
+    }
+    body .cd-label { margin-bottom: 3px; }
+    body .cd-value { font-size: clamp(.92rem, 1.15vw, 1.08rem); }
+    body .cd-num { font-size: clamp(1.28rem, 2vw, 1.62rem); }
+    body .cd-hint { margin-top: 4px; }
+    body .menu {
+      grid-area: menu;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(228px, 1fr));
+      gap: clamp(10px, 1.25vw, 16px);
+      align-content: center;
+    }
+    body .glass-card {
+      padding: clamp(13px, 1.5vw, 20px) clamp(15px, 1.7vw, 24px);
+      border-radius: clamp(17px, 1.8vw, 24px);
+      gap: clamp(12px, 1.4vw, 18px);
+    }
+    body .icon {
+      width: clamp(40px, 4.2vw, 48px);
+      height: clamp(40px, 4.2vw, 48px);
+      border-radius: clamp(13px, 1.3vw, 16px);
+    }
+    body .icon svg {
+      width: clamp(20px, 2.1vw, 23px);
+      height: clamp(20px, 2.1vw, 23px);
+    }
+    body .card-text h2 {
+      font-size: clamp(1.02rem, 1.35vw, 1.2rem);
+      letter-spacing: .6px;
+    }
+body .card-text p {
+      margin-top: 4px;
+      font-size: clamp(.72rem, .9vw, .82rem);
+    }
+    body .footer {
+      grid-area: footer;
+      margin-top: 0;
+      text-align: left;
+      align-self: end;
+      font-size: .68rem;
+    }
+  }
+
+  @media (orientation: landscape) and (pointer: coarse) and (min-width: 900px) and (min-height: 600px) {
+    body .container {
+      grid-template-columns: minmax(300px, .82fr) minmax(0, 1.42fr);
+      gap: clamp(22px, 2.6vw, 34px);
+    }
+    body .menu {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (orientation: landscape) and (max-height: 460px) {
+    body { padding: 10px 16px; }
+    body .container { gap: 10px 18px; }
+    body .logo { font-size: 1.62rem; }
+    body .subtitle { margin-top: 5px; }
+    body .divider { margin-top: 8px; }
+    body .cd-card { min-height: 68px; padding: 10px 14px; }
+    body .cd-label { font-size: .66rem; }
+    body .cd-hint { display: none; }
+    body .glass-card { padding: 11px 14px; }
+body .card-text p { margin-top: 2px; }
+    body .exam-notice,
+    body .footer { display: none; }
+  }
+
+  /* ========== 横屏学习舱控制台 V2 ========== */
+  @media (orientation: landscape) and (pointer: coarse),
+         (orientation: landscape) and (max-height: 520px) {
+    body {
+      background:
+        radial-gradient(circle at 16% 8%, rgba(110, 168, 223, .30) 0%, transparent 34%),
+        radial-gradient(circle at 88% 82%, rgba(22, 55, 93, .18) 0%, transparent 40%),
+        linear-gradient(135deg, #edf6ff 0%, #f8fafc 48%, #edf3f8 100%);
+    }
+    body::before {
+      opacity: .9;
+      background-size: 54px 54px;
+      -webkit-mask-image: radial-gradient(circle at 68% 42%, #000 0%, transparent 78%);
+      mask-image: radial-gradient(circle at 68% 42%, #000 0%, transparent 78%);
+    }
+    body::after {
+      width: 58vmax;
+      right: -24vmax;
+      top: -28vmax;
+      opacity: .9;
+      background:
+        radial-gradient(circle, rgba(91, 155, 213, .24) 0%, rgba(91, 155, 213, .08) 38%, transparent 68%);
+animation: deck-drift 18s ease-in-out infinite alternate;
+    }
+    @keyframes deck-drift {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(-3vw, 3vh, 0) scale(1.08); }
+    }
+
+    body .container {
+      position: relative;
+      max-width: 1240px;
+      padding: clamp(14px, 2vw, 24px);
+      border: 1px solid rgba(255, 255, 255, .86);
+      border-radius: clamp(24px, 2.4vw, 34px);
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.64), rgba(255,255,255,.28) 54%, rgba(220,238,255,.38));
+      box-shadow:
+        0 28px 90px rgba(22, 55, 93, .14),
+        inset 0 1px 0 rgba(255,255,255,.95),
+        inset 0 -1px 0 rgba(22,55,93,.05);
+      backdrop-filter: blur(28px) saturate(165%);
+      -webkit-backdrop-filter: blur(28px) saturate(165%);
+    }
+    body .container::after {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      z-index: 3;
+      pointer-events: none;
+      border-radius: inherit;
+      background:
+linear-gradient(#5f9ed6, #5f9ed6) left top / 30px 2px no-repeat,
+        linear-gradient(#5f9ed6, #5f9ed6) left top / 2px 30px no-repeat,
+        linear-gradient(#5f9ed6, #5f9ed6) right top / 30px 2px no-repeat,
+        linear-gradient(#5f9ed6, #5f9ed6) right top / 2px 30px no-repeat,
+        linear-gradient(#5f9ed6, #5f9ed6) left bottom / 30px 2px no-repeat,
+        linear-gradient(#5f9ed6, #5f9ed6) left bottom / 2px 30px no-repeat,
+        linear-gradient(#5f9ed6, #5f9ed6) right bottom / 30px 2px no-repeat,
+        linear-gradient(#5f9ed6, #5f9ed6) right bottom / 2px 30px no-repeat;
+      opacity: .42;
+    }
+    body .header,
+    body .countdown,
+    body .exam-notice,
+    body .menu,
+    body .footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    body .header {
+      align-self: center;
+      padding-left: 4px;
+    }
+    body .logo {
+      background: linear-gradient(115deg, #102a49 0%, #245b91 52%, #5fa8d3 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+color: transparent;
+      text-shadow: 0 8px 28px rgba(36, 91, 145, .12);
+    }
+    body .subtitle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      margin-top: 10px;
+      padding: 5px 13px;
+      border: 1px solid rgba(22, 55, 93, .09);
+      border-radius: 999px;
+      background: rgba(22, 55, 93, .07);
+      color: #315b86;
+      text-indent: 0;
+    }
+    body .subtitle::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #45b783;
+      box-shadow: 0 0 0 4px rgba(69, 183, 131, .14);
+    }
+    body .divider {
+      height: 2px;
+      background: linear-gradient(90deg, #16375d, rgba(22,55,93,0));
+      box-shadow: 0 0 12px rgba(95, 168, 211, .55);
+    }
+
+    body .countdown {
+      gap: 12px;
+    }
+    body .cd-card {
+      position: relative;
+      overflow: hidden;
+      min-height: clamp(86px, 12vh, 118px);
+      padding: clamp(14px, 1.7vw, 20px) clamp(16px, 1.8vw, 24px);
+border-color: rgba(255,255,255,.92);
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.82), rgba(224,239,255,.50));
+      box-shadow:
+        0 14px 38px rgba(22, 55, 93, .10),
+        inset 0 1px 0 rgba(255,255,255,.96);
+    }
+    body .cd-card::before {
+      content: "";
+      position: absolute;
+      width: 132px;
+      height: 132px;
+      right: -52px;
+      top: -58px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, transparent 0deg, rgba(91,155,213,.38) 54deg, transparent 118deg);
+      animation: deck-orbit 6.5s linear infinite;
+      pointer-events: none;
+    }
+    body .cd-card::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(91,155,213,.95), transparent);
+      transform: translateX(-110%);
+      animation: deck-scan 4.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    body .cd-card.is-visible::after {
+animation-play-state: running;
+    }
+    @keyframes deck-orbit {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes deck-scan {
+      0%, 58% { transform: translateX(-110%); opacity: 0; }
+      68% { opacity: 1; }
+      100% { transform: translateX(110%); opacity: 0; }
+    }
+    body .cd-card .icon,
+    body .cd-card .card-text {
+      position: relative;
+      z-index: 1;
+    }
+    body .cd-card .icon {
+      background: linear-gradient(150deg, #244b73, #102a49);
+      box-shadow:
+        0 10px 22px rgba(16, 42, 73, .24),
+        inset 0 1px 0 rgba(255,255,255,.22);
+    }
+    body .cd-label {
+      color: #52708f;
+      letter-spacing: 1.4px;
+    }
+    body .cd-num {
+      color: #16375d;
+      text-shadow: 0 0 18px rgba(91,155,213,.24);
+    }
+
+    body .exam-notice {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1px solid rgba(22,55,93,.09);
+      border-radius: 16px;
+      background: rgba(22,55,93,.065);
+      color: #52708f;
+box-shadow: inset 0 1px 0 rgba(255,255,255,.65);
+    }
+    body .exam-notice::before {
+      content: "";
+      flex: 0 0 auto;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #e7a33d;
+      box-shadow: 0 0 0 4px rgba(231,163,61,.14);
+    }
+
+    body .menu {
+      counter-reset: module;
+      gap: clamp(12px, 1.35vw, 18px);
+      align-content: stretch;
+    }
+    body .glass-card {
+      position: relative;
+      overflow: hidden;
+      min-height: clamp(94px, 13vh, 132px);
+      padding: clamp(15px, 1.6vw, 22px) clamp(16px, 1.8vw, 24px);
+      border-radius: clamp(20px, 2vw, 28px);
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.80), rgba(226,240,255,.46));
+      box-shadow:
+        0 16px 44px rgba(22,55,93,.10),
+        inset 0 1px 0 rgba(255,255,255,.96);
+      counter-increment: module;
+    }
+    body .menu .glass-card::before {
+      content: "0" counter(module);
+      position: absolute;
+      right: 15px;
+      top: 7px;
+z-index: 0;
+      font-family: 'XITS-Bold', serif;
+      font-size: clamp(30px, 3.2vw, 44px);
+      line-height: 1;
+      color: rgba(22,55,93,.09);
+      letter-spacing: -1px;
+    }
+    body .menu .glass-card::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 18px;
+      bottom: 18px;
+      width: 3px;
+      border-radius: 0 5px 5px 0;
+      background: linear-gradient(180deg, #78b7e8, #16375d);
+      box-shadow: 0 0 14px rgba(91,155,213,.55);
+      opacity: 0;
+      transform: scaleY(.25);
+      transform-origin: center;
+      transition: opacity .3s ease, transform .35s cubic-bezier(.22,1,.36,1);
+    }
+    body .menu .glass-card:hover::after,
+    body .menu .glass-card:active::after {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+    body .glass-card .icon,
+    body .glass-card .card-text,
+    body .glass-card .arrow {
+      position: relative;
+      z-index: 1;
+    }
+    body .glass-card .icon {
+      background: linear-gradient(150deg, #315f8e, #16375d);
+box-shadow:
+        0 12px 26px rgba(22,55,93,.22),
+        inset 0 1px 0 rgba(255,255,255,.22);
+    }
+    body .arrow {
+      display: grid;
+      place-items: center;
+      width: clamp(32px, 3vw, 38px);
+      height: clamp(32px, 3vw, 38px);
+      border-radius: 50%;
+      color: #16375d;
+      background: rgba(22,55,93,.08);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.75);
+    }
+    body .glass-card:hover .arrow,
+    body .glass-card:active .arrow {
+      color: #fff;
+      background: linear-gradient(135deg, #5f9ed6, #16375d);
+    }
+    body .footer {
+      align-self: center;
+      color: rgba(22,55,93,.48);
+      letter-spacing: 2px;
+    }
+  }
+
+  @media (orientation: landscape) and (pointer: coarse) and (min-width: 900px) and (min-height: 600px) {
+    body .container {
+      grid-template-columns: minmax(310px, .82fr) minmax(0, 1.42fr);
+      gap: clamp(20px, 2.4vw, 32px);
+    }
+    body .menu {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (orientation: landscape) and (max-height: 460px) {
+body .container {
+      padding: 10px 14px;
+      border-radius: 22px;
+    }
+    body .container::after { inset: 6px; }
+    body .subtitle { margin-top: 6px; padding: 3px 10px; }
+    body .divider { margin-top: 8px; }
+    body .countdown { gap: 8px; }
+    body .cd-card {
+      min-height: 66px;
+      padding: 9px 13px;
+      border-radius: 17px;
+    }
+    body .cd-card::before { width: 92px; height: 92px; right: -38px; top: -42px; }
+    body .exam-notice { padding: 7px 10px; line-height: 1.45; }
+    body .glass-card {
+      min-height: 68px;
+      padding: 9px 13px;
+      border-radius: 17px;
+    }
+    body .menu .glass-card::before { font-size: 26px; top: 5px; right: 11px; }
+    body .footer { display: none; }
+  }
+
+  /* ========== 竖屏专属：墨韵星轨手账 ========== */
+  @media (orientation: portrait) and (pointer: coarse),
+         (max-width: 760px) {
+    body {
+      padding: clamp(18px, 5vw, 30px) 18px;
+      background:
+        radial-gradient(circle at 86% 8%, rgba(214, 236, 254, .92) 0%, transparent 31%),
+radial-gradient(circle at 6% 86%, rgba(226, 238, 255, .96) 0%, transparent 35%),
+        linear-gradient(180deg, #f8fbff 0%, #edf4fa 100%);
+    }
+    body::before {
+      opacity: .48;
+      background-size: 38px 38px;
+      -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 82%);
+      mask-image: linear-gradient(180deg, #000 0%, transparent 82%);
+    }
+    body::after {
+      width: 42vmax;
+      right: -18vmax;
+      top: 18vmax;
+      opacity: .58;
+      background: radial-gradient(circle, rgba(95,168,211,.20), transparent 68%);
+    }
+    body .container {
+      max-width: 468px;
+      padding: 4px 2px;
+    }
+    body .exam-notice { display: none; }
+
+    body .header {
+      position: relative;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+    body .logo {
+      font-size: clamp(2.28rem, 9vw, 2.72rem);
+      letter-spacing: clamp(5px, 1.8vw, 8px);
+      color: #16375d;
+      text-shadow: 0 10px 28px rgba(22,55,93,.12);
+    }
+    body .subtitle {
+      display: inline-block;
+margin-top: 10px;
+      padding: 5px 15px;
+      border: 1px solid rgba(22,55,93,.10);
+      border-radius: 999px;
+      background: rgba(255,255,255,.58);
+      color: #52708f;
+      letter-spacing: 4px;
+      text-indent: 4px;
+    }
+    body .divider {
+      position: relative;
+      width: 62px;
+      height: 3px;
+      margin: 16px auto 0;
+      border-radius: 99px;
+      background: linear-gradient(90deg, transparent, #5f9ed6, #16375d, #5f9ed6, transparent);
+      opacity: .9;
+    }
+    body .divider::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid #5f9ed6;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 0 5px rgba(95,158,214,.13);
+    }
+
+    body .countdown {
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    body .cd-card {
+      min-height: 112px;
+      padding: 20px 22px;
+      border-radius: 27px;
+      background:
+linear-gradient(145deg, rgba(255,255,255,.92), rgba(229,241,255,.66));
+      box-shadow:
+        0 18px 44px rgba(22,55,93,.11),
+        inset 0 1px 0 rgba(255,255,255,.98);
+    }
+    body .cd-card::before {
+      content: "";
+      position: absolute;
+      right: -34px;
+      top: -42px;
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      border: 1px dashed rgba(95,158,214,.38);
+      box-shadow: 0 0 0 10px rgba(95,158,214,.05);
+      pointer-events: none;
+    }
+    body .cd-card .icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(150deg, #315f8e, #102a49);
+      box-shadow: 0 12px 24px rgba(22,55,93,.22), inset 0 1px 0 rgba(255,255,255,.22);
+    }
+    body .cd-label {
+      color: #66809b;
+      letter-spacing: 1.5px;
+    }
+    body .cd-value {
+      font-size: 1.08rem;
+      line-height: 1.5;
+    }
+    body .cd-num {
+      font-size: 1.72rem;
+      color: #16375d;
+      text-shadow: 0 0 20px rgba(95,158,214,.24);
+}
+
+    body .menu {
+      counter-reset: chapter;
+      gap: 15px;
+    }
+    body .menu .glass-card {
+      position: relative;
+      min-height: 92px;
+      padding: 19px 22px 19px 27px;
+      border-radius: 24px;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.88), rgba(235,244,255,.62));
+      box-shadow:
+        0 14px 38px rgba(22,55,93,.09),
+        inset 0 1px 0 rgba(255,255,255,.96);
+      counter-increment: chapter;
+    }
+    body .menu .glass-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 20px;
+      bottom: 20px;
+      width: 4px;
+      border-radius: 0 6px 6px 0;
+      background: linear-gradient(180deg, #78b7e8, #16375d);
+      box-shadow: 0 0 14px rgba(95,158,214,.45);
+    }
+    body .menu .card-text h2 {
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+    }
+    body .menu .card-text h2::before {
+      content: counter(chapter, decimal-leading-zero);
+      flex: 0 0 auto;
+font-family: 'XITS-Bold', serif;
+      font-size: .72em;
+      line-height: 1;
+      color: #5f9ed6;
+      letter-spacing: 1px;
+    }
+    body .menu .glass-card .icon,
+    body .menu .glass-card .card-text,
+    body .menu .glass-card .arrow {
+      position: relative;
+      z-index: 1;
+    }
+    body .glass-card .icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(150deg, #315f8e, #16375d);
+      box-shadow: 0 12px 24px rgba(22,55,93,.20), inset 0 1px 0 rgba(255,255,255,.22);
+    }
+    body .card-text h2 {
+      font-size: 1.18rem;
+      letter-spacing: 1.2px;
+    }
+    body .card-text p {
+      margin-top: 5px;
+      color: #8296aa;
+      letter-spacing: .6px;
+    }
+    body .arrow {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #16375d;
+      background: rgba(22,55,93,.08);
+      transition: transform .3s ease, background .3s ease, color .3s ease;
+}
+    body .glass-card:hover .arrow,
+    body .glass-card:active .arrow {
+      color: #fff;
+      background: linear-gradient(135deg, #5f9ed6, #16375d);
+      transform: translateX(4px);
+    }
+    body .footer {
+      margin-top: 28px;
+      color: #9aabba;
+      letter-spacing: 2.4px;
+    }
+
+    body.landscape-enter .header,
+    body.landscape-enter .countdown,
+    body.landscape-enter .menu,
+    body.landscape-enter .footer {
+      animation: portrait-rise .72s cubic-bezier(.22,1,.36,1) both;
+    }
+    body.landscape-enter .countdown { animation-delay: .08s; }
+    body.landscape-enter .menu { animation-delay: .16s; }
+    body.landscape-enter .footer { animation-delay: .28s; }
+    body.landscape-enter .menu .glass-card:nth-child(1) { animation: portrait-card .62s cubic-bezier(.22,1,.36,1) .22s both; }
+    body.landscape-enter .menu .glass-card:nth-child(2) { animation: portrait-card .62s cubic-bezier(.22,1,.36,1) .30s both; }
+    body.landscape-enter .menu .glass-card:nth-child(3) { animation: portrait-card .62s cubic-bezier(.22,1,.36,1) .38s both; }
+@keyframes portrait-rise {
+      from { opacity: 0; transform: translateY(24px); filter: blur(5px); }
+      to { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+    @keyframes portrait-card {
+      from { opacity: 0; transform: translateX(-22px) scale(.98); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+  }
+
+  /* ========== 横屏去掉外层约束大框 ========== */
+  @media (orientation: landscape) and (pointer: coarse),
+         (orientation: landscape) and (max-height: 520px) {
+    body .container {
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    body .container::after { display: none; }
+  }
+
+  /* ========== 旋转过渡增强 ========== */
+  .rotation-curtain {
+    background:
+      radial-gradient(circle at 50% 42%, rgba(255,255,255,.96), rgba(220,238,255,.94) 58%, rgba(238,246,255,.96));
+  }
+  .rotation-curtain::before {
+    inset: 0;
+border: 0;
+    border-radius: 0;
+    background: linear-gradient(110deg, transparent 18%, rgba(255,255,255,.78) 46%, transparent 74%);
+    transform: translateX(-130%);
+  }
+  body.is-rotating .rotation-curtain::before {
+    animation: curtain-sweep .88s cubic-bezier(.4,0,.2,1) both;
+  }
+  @keyframes curtain-sweep {
+    to { transform: translateX(130%); }
+  }
+  body.is-rotating .rotate-device {
+    animation: device-turn-v2 .96s cubic-bezier(.22,1,.36,1) both;
+  }
+  @keyframes device-turn-v2 {
+    0% { transform: rotate(0deg) scale(.72); opacity: 0; }
+    42% { transform: rotate(90deg) scale(1.12); opacity: 1; }
+    72% { transform: rotate(90deg) scale(1); }
+    100% { transform: rotate(90deg) scale(1); opacity: 1; }
+  }
+  body.is-rotating .rotation-title,
+  body.is-rotating .rotation-sub,
+  body.is-rotating .rotation-bar {
+    animation: curtain-text .55s ease-out .16s both;
+  }
+  body.is-rotating .rotation-sub { animation-delay: .24s; }
+  body.is-rotating .rotation-bar { animation-delay: .30s; }
+@keyframes curtain-text {
+    from { opacity: 0; transform: translateY(12px); filter: blur(4px); }
+    to { opacity: 1; transform: translateY(0); filter: blur(0); }
+  }
+  .rotation-bar {
+    width: 172px;
+    height: 4px;
+    margin-top: 2px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(22,55,93,.12);
+  }
+  .rotation-bar i {
+    display: block;
+    width: 42%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #78b7e8, #16375d);
+    box-shadow: 0 0 14px rgba(95,158,214,.65);
+  }
+  body.is-rotating .rotation-bar i {
+    animation: bar-load .92s cubic-bezier(.4,0,.2,1) both;
+  }
+  @keyframes bar-load {
+    from { transform: translateX(-120%); }
+    to { transform: translateX(330%); }
+  }
+
+  /* ========== 最终细节：安全边距、序号、倒计时圆环、轻量科技过渡 ========== */
+  @media (orientation: landscape) and (pointer: coarse),
+         (orientation: landscape) and (max-height: 520px) {
+    body {
+      padding-top: calc(clamp(12px, 2vw, 26px) + env(safe-area-inset-top));
+padding-right: calc(clamp(14px, 2.2vw, 28px) + env(safe-area-inset-right));
+      padding-bottom: calc(clamp(12px, 2vw, 26px) + env(safe-area-inset-bottom));
+      padding-left: calc(clamp(14px, 2.2vw, 28px) + env(safe-area-inset-left));
+    }
+  }
+  @media (orientation: landscape) and (max-height: 460px) {
+    body {
+      padding-top: calc(10px + env(safe-area-inset-top));
+      padding-right: calc(18px + env(safe-area-inset-right));
+      padding-bottom: calc(10px + env(safe-area-inset-bottom));
+      padding-left: calc(18px + env(safe-area-inset-left));
+    }
+  }
+  @media (orientation: portrait) and (pointer: coarse),
+         (max-width: 760px) {
+    body {
+      padding-top: calc(clamp(18px, 5vw, 30px) + env(safe-area-inset-top));
+      padding-right: calc(18px + env(safe-area-inset-right));
+      padding-bottom: calc(clamp(18px, 5vw, 30px) + env(safe-area-inset-bottom));
+      padding-left: calc(18px + env(safe-area-inset-left));
+    }
+  }
+
+  /* 倒计时卡片只保留细扫描线，去掉突兀的大圆 */
+  body .cd-card::before { display: none !important; }
+/* 竖屏序号移到卡片右上角，避开标题和箭头 */
+  @media (orientation: portrait) and (pointer: coarse),
+         (max-width: 760px) {
+    body .menu .card-text { padding-right: 34px; }
+    body .menu .card-text h2 { display: block; gap: 0; }
+    body .menu .card-text h2::before { display: none; }
+    body .menu .glass-card::after {
+      content: counter(chapter, decimal-leading-zero);
+      position: absolute;
+      top: 13px;
+      right: 18px;
+      z-index: 0;
+      font-family: 'XITS-Bold', serif;
+      font-size: 13px;
+      line-height: 1;
+      color: #7fa8cc;
+      letter-spacing: 1px;
+    }
+  }
+
+  /* 减轻旋转遮罩的模糊开销，增加科技网格与雷达环 */
+  .rotation-curtain {
+    backdrop-filter: blur(9px) saturate(140%);
+    -webkit-backdrop-filter: blur(9px) saturate(140%);
+  }
+  .rotation-curtain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(22,55,93,.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(22,55,93,.07) 1px, transparent 1px);
+background-size: 44px 44px;
+    -webkit-mask-image: radial-gradient(circle at 50% 45%, #000 0%, transparent 68%);
+    mask-image: radial-gradient(circle at 50% 45%, #000 0%, transparent 68%);
+    opacity: .34;
+  }
+  body.is-rotating .rotation-curtain::after {
+    animation: tech-grid-drift .82s linear infinite;
+  }
+  @keyframes tech-grid-drift {
+    to { background-position: 44px 44px, 44px 44px; }
+  }
+  .rotate-device {
+    position: relative;
+    will-change: transform, opacity;
+  }
+  .rotate-device::before {
+    content: "";
+    position: absolute;
+    inset: -17px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg,
+      transparent 0deg,
+      rgba(95,168,211,.95) 42deg,
+      transparent 82deg,
+      transparent 188deg,
+      rgba(22,55,93,.55) 232deg,
+      transparent 276deg);
+    -webkit-mask: radial-gradient(circle, transparent 60%, #000 61% 65%, transparent 66%);
+    mask: radial-gradient(circle, transparent 60%, #000 61% 65%, transparent 66%);
+    opacity: .82;
+animation: tech-ring-spin .72s linear infinite;
+    pointer-events: none;
+  }
+  .rotate-device svg {
+    position: relative;
+    z-index: 1;
+  }
+  @keyframes tech-ring-spin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* 入场只保留位移与透明度，避免 blur 造成卡顿 */
+  @keyframes landscape-rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes landscape-card {
+    from { opacity: 0; transform: translateX(16px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes portrait-rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes portrait-card {
+    from { opacity: 0; transform: translateX(-14px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  body.landscape-enter .header,
+  body.landscape-enter .countdown,
+  body.landscape-enter .menu,
+  body.landscape-enter .footer {
+    animation-duration: .52s !important;
+  }
+  body.landscape-enter .menu .glass-card {
+animation-duration: .46s !important;
+  }
+
+  /* ========== 快速能量切屏 V3 ========== */
+  .rotation-curtain {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    transition: opacity .14s ease;
+  }
+  .rotation-curtain::before {
+    inset: -8%;
+    border: 0;
+    border-radius: 0;
+    background:
+      linear-gradient(115deg, #0e2745 0%, #173f6b 48%, #2d78b8 100%);
+    clip-path: polygon(0 0, 100% 0, 87% 100%, 0 100%);
+    transform: translateX(-106%) skewX(-8deg);
+    transition: transform .27s cubic-bezier(.76, 0, .24, 1);
+    box-shadow: 24px 0 80px rgba(14, 39, 69, .28);
+  }
+  .rotation-curtain::after {
+    inset: 0;
+    opacity: 0;
+    background-image:
+      linear-gradient(rgba(142, 212, 255, .16) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(142, 212, 255, .16) 1px, transparent 1px);
+    background-size: 34px 34px;
+    -webkit-mask-image: radial-gradient(circle at 50% 46%, #000 0%, transparent 66%);
+mask-image: radial-gradient(circle at 50% 46%, #000 0%, transparent 66%);
+    transition: opacity .18s ease;
+  }
+  body.is-rotating .rotation-curtain::before {
+    transform: translateX(0) skewX(-8deg);
+  }
+  body.is-rotating .rotation-curtain::after {
+    opacity: .55;
+  }
+  .rotation-inner {
+    transform: scale(.94);
+    opacity: 0;
+    transition: opacity .16s ease, transform .2s cubic-bezier(.2, .9, .2, 1);
+  }
+  body.is-rotating .rotation-inner {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .rotate-device {
+    width: 62px;
+    height: 62px;
+    color: #eaf7ff;
+    background: rgba(255,255,255,.10);
+    border: 1px solid rgba(255,255,255,.28);
+    box-shadow:
+      0 14px 38px rgba(4, 20, 39, .32),
+      inset 0 1px 0 rgba(255,255,255,.24);
+  }
+  .rotate-device svg {
+    width: 30px;
+    height: 30px;
+  }
+  .rotate-device::before {
+    inset: -13px;
+    opacity: .95;
+    animation-duration: .52s;
+  }
+  body.is-rotating .rotate-device {
+    animation: device-quick .42s cubic-bezier(.2, .9, .2, 1) both;
+}
+  @keyframes device-quick {
+    from { transform: rotate(0deg) scale(.72); opacity: 0; }
+    to { transform: rotate(90deg) scale(1); opacity: 1; }
+  }
+  .rotation-title {
+    color: #fff;
+    font-size: clamp(17px, 2.4vw, 20px);
+    letter-spacing: 3px;
+    text-shadow: 0 4px 18px rgba(0,0,0,.22);
+  }
+  .rotation-sub {
+    color: rgba(224, 241, 255, .74);
+    font-size: 12px;
+    letter-spacing: 1.4px;
+  }
+  .rotation-bar {
+    width: 142px;
+    height: 3px;
+    background: rgba(255,255,255,.20);
+  }
+  .rotation-bar i {
+    background: linear-gradient(90deg, #8ed4ff, #ffffff);
+    box-shadow: 0 0 12px rgba(142,212,255,.9);
+  }
+  body.is-rotating .rotation-bar i {
+    animation: bar-quick .48s cubic-bezier(.4, 0, .2, 1) both;
+  }
+  @keyframes bar-quick {
+    from { transform: translateX(-120%); }
+    to { transform: translateX(330%); }
+  }
+  body.is-rotating .rotation-title,
+  body.is-rotating .rotation-sub,
+  body.is-rotating .rotation-bar {
+    animation: curtain-text-quick .34s ease-out .06s both;
+}
+  body.is-rotating .rotation-sub { animation-delay: .10s; }
+  body.is-rotating .rotation-bar { animation-delay: .14s; }
+  @keyframes curtain-text-quick {
+    from { opacity: 0; transform: translateY(7px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* 切屏后内容快速落位，不做长延迟 */
+  body.landscape-enter .header,
+  body.landscape-enter .countdown,
+  body.landscape-enter .menu,
+  body.landscape-enter .footer {
+    animation-duration: .34s !important;
+    animation-delay: 0s !important;
+  }
+  body.landscape-enter .menu .glass-card:nth-child(1) {
+    animation-duration: .32s !important;
+    animation-delay: .03s !important;
+  }
+  body.landscape-enter .menu .glass-card:nth-child(2) {
+    animation-duration: .32s !important;
+    animation-delay: .07s !important;
+  }
+  body.landscape-enter .menu .glass-card:nth-child(3) {
+    animation-duration: .32s !important;
+    animation-delay: .11s !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rotation-curtain::before,
+    .rotation-curtain::after,
+.rotate-device::before,
+    .rotation-bar i {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+
+  /* ========== 液态玻璃倒计时与顺滑转屏 V4 ========== */
+  body .glass-card {
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    backdrop-filter: blur(22px) saturate(180%);
+    box-shadow:
+      0 18px 52px rgba(22, 55, 93, .12),
+      inset 0 1px 0 rgba(255,255,255,.92),
+      inset 0 -1px 0 rgba(22,55,93,.05);
+  }
+
+  /* 竖屏：液态玻璃计时舱 */
+  @media (orientation: portrait) and (pointer: coarse),
+         (max-width: 760px) {
+    body .cd-card {
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.78);
+      background:
+        radial-gradient(circle at 16% -10%, rgba(255,255,255,.96) 0%, rgba(255,255,255,0) 42%),
+        linear-gradient(135deg, rgba(255,255,255,.72), rgba(210,232,255,.38) 58%, rgba(238,247,255,.58));
+      -webkit-backdrop-filter: blur(26px) saturate(190%);
+      backdrop-filter: blur(26px) saturate(190%);
+    }
+    body .cd-card::before {
+display: block !important;
+      width: 158%;
+      height: 190%;
+      left: -29%;
+      right: auto;
+      top: -96%;
+      bottom: auto;
+      border-radius: 50%;
+      background:
+        radial-gradient(ellipse at center, rgba(255,255,255,.78) 0%, rgba(255,255,255,0) 58%),
+        linear-gradient(112deg, transparent 32%, rgba(255,255,255,.38) 47%, transparent 62%);
+      transform: rotate(9deg);
+      animation: liquid-flow 5.6s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    body .cd-card::after {
+      top: 0;
+      left: 18px;
+      right: 18px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.96), transparent);
+      transform: none;
+      animation: none;
+      opacity: .9;
+    }
+    @keyframes liquid-flow {
+      from { transform: translateX(-5%) rotate(7deg); opacity: .58; }
+      to { transform: translateX(6%) rotate(12deg); opacity: .92; }
+    }
+    body .cd-card .icon {
+      border: 1px solid rgba(255,255,255,.28);
+background: linear-gradient(150deg, rgba(49,95,142,.96), rgba(16,42,73,.98));
+      box-shadow:
+        0 12px 26px rgba(22,55,93,.24),
+        inset 0 1px 0 rgba(255,255,255,.30),
+        inset 0 -8px 18px rgba(5,22,42,.18);
+    }
+    body .cd-num {
+      background: linear-gradient(180deg, #123a63 0%, #3d86c4 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: none;
+      filter: drop-shadow(0 2px 8px rgba(95,168,211,.18));
+    }
+  }
+
+  /* 横屏：HUD 能量计时核 */
+  @media (orientation: landscape) and (pointer: coarse),
+         (orientation: landscape) and (max-height: 520px) {
+    body .cd-card {
+      overflow: hidden;
+      border: 1px solid rgba(142, 212, 255, .28);
+      background-image:
+        linear-gradient(#8ed4ff, #8ed4ff) left top / 18px 2px no-repeat,
+        linear-gradient(#8ed4ff, #8ed4ff) left top / 2px 18px no-repeat,
+        linear-gradient(#8ed4ff, #8ed4ff) right top / 18px 2px no-repeat,
+        linear-gradient(#8ed4ff, #8ed4ff) right top / 2px 18px no-repeat,
+linear-gradient(#8ed4ff, #8ed4ff) left bottom / 18px 2px no-repeat,
+        linear-gradient(#8ed4ff, #8ed4ff) left bottom / 2px 18px no-repeat,
+        linear-gradient(#8ed4ff, #8ed4ff) right bottom / 18px 2px no-repeat,
+        linear-gradient(#8ed4ff, #8ed4ff) right bottom / 2px 18px no-repeat,
+        linear-gradient(135deg, rgba(10,34,62,.78), rgba(28,75,124,.48) 58%, rgba(20,55,94,.66));
+      background-color: rgba(12,38,70,.58);
+      -webkit-backdrop-filter: blur(24px) saturate(170%);
+      backdrop-filter: blur(24px) saturate(170%);
+      box-shadow:
+        0 18px 48px rgba(5,24,48,.24),
+        inset 0 1px 0 rgba(255,255,255,.18),
+        inset 0 0 34px rgba(95,168,211,.10);
+    }
+    body .cd-card::before {
+      display: block !important;
+      width: 116px;
+      height: 116px;
+      left: auto;
+      right: -44px;
+      top: -50px;
+      bottom: auto;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg,
+        transparent 0deg,
+        rgba(142,212,255,.72) 52deg,
+transparent 112deg,
+        transparent 210deg,
+        rgba(142,212,255,.34) 258deg,
+        transparent 318deg);
+      -webkit-mask: radial-gradient(circle, transparent 61%, #000 62% 65%, transparent 66%);
+      mask: radial-gradient(circle, transparent 61%, #000 62% 65%, transparent 66%);
+      animation: hud-ring-spin 3.4s linear infinite;
+      opacity: .72;
+      pointer-events: none;
+    }
+    body .cd-card::after {
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(142,212,255,.95), transparent);
+      animation: hud-scan 2.8s cubic-bezier(.4,0,.2,1) infinite;
+    }
+    @keyframes hud-ring-spin { to { transform: rotate(360deg); } }
+    @keyframes hud-scan {
+      0%, 52% { transform: translateX(-100%); opacity: 0; }
+      64% { opacity: 1; }
+      100% { transform: translateX(100%); opacity: 0; }
+    }
+    body .cd-label {
+      color: rgba(198,232,255,.78);
+      letter-spacing: 1.8px;
+    }
+    body .cd-unit,
+body .cd-affix {
+      color: rgba(224,241,255,.76);
+    }
+    body .cd-num {
+      background: linear-gradient(180deg, #ffffff 0%, #9edcff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: none;
+      filter: drop-shadow(0 0 12px rgba(125,212,255,.38));
+    }
+    body .cd-card .icon {
+      border: 1px solid rgba(142,212,255,.30);
+      background: linear-gradient(150deg, rgba(42,112,174,.92), rgba(8,31,58,.96));
+      box-shadow:
+        0 12px 26px rgba(3,18,38,.34),
+        inset 0 1px 0 rgba(255,255,255,.24),
+        0 0 18px rgba(95,168,211,.18);
+    }
+  }
+
+  /* 转屏遮罩：覆盖、停留、揭开三段顺滑节奏 */
+  .rotation-curtain {
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity .20s ease, visibility 0s linear .20s;
+    will-change: opacity;
+  }
+  body.is-rotating .rotation-curtain {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity .16s ease, visibility 0s;
+  }
+  .rotation-curtain::before {
+    transform: translateX(-106%) skewX(-8deg);
+transition: transform .30s cubic-bezier(.76, 0, .24, 1);
+    will-change: transform;
+  }
+  body.is-rotating .rotation-curtain::before {
+    transform: translateX(0) skewX(-8deg);
+  }
+  .rotation-curtain::after {
+    transition: opacity .20s ease;
+  }
+  .rotation-inner {
+    transition: opacity .18s ease, transform .24s cubic-bezier(.2, .9, .2, 1);
+  }
+  .rotate-device::before,
+  body.is-rotating .rotate-device::before {
+    animation-duration: .58s;
+  }
+  body.is-rotating .rotate-device {
+    animation-duration: .46s;
+  }
+  body.landscape-enter .header,
+  body.landscape-enter .countdown,
+  body.landscape-enter .menu,
+  body.landscape-enter .footer {
+    animation-duration: .42s !important;
+  }
+  body.landscape-enter .menu .glass-card:nth-child(1) { animation-delay: .02s !important; }
+  body.landscape-enter .menu .glass-card:nth-child(2) { animation-delay: .06s !important; }
+  body.landscape-enter .menu .glass-card:nth-child(3) { animation-delay: .10s !important; }
+
+  /* ========== V5：虚线归位、横屏浅蓝液态玻璃、延长停留 ========== */
+.rotation-curtain::before {
+    transition-duration: .38s !important;
+  }
+  body.landscape-enter .header,
+  body.landscape-enter .countdown,
+  body.landscape-enter .menu,
+  body.landscape-enter .footer {
+    animation-duration: .56s !important;
+  }
+  body.landscape-enter .menu .glass-card:nth-child(1) { animation-delay: .04s !important; }
+  body.landscape-enter .menu .glass-card:nth-child(2) { animation-delay: .10s !important; }
+  body.landscape-enter .menu .glass-card:nth-child(3) { animation-delay: .16s !important; }
+
+  @media (orientation: portrait) and (pointer: coarse),
+         (max-width: 760px) {
+    body .cd-card::before {
+      border: 0 !important;
+      box-shadow: none !important;
+      background:
+        radial-gradient(ellipse at center, rgba(255,255,255,.72) 0%, rgba(255,255,255,0) 58%),
+        linear-gradient(112deg, transparent 32%, rgba(255,255,255,.32) 47%, transparent 62%) !important;
+      animation: liquid-flow 5.6s ease-in-out infinite alternate !important;
+    }
+body .cd-card .icon {
+      position: relative;
+      overflow: visible;
+    }
+    body .cd-card .icon::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -10px;
+      width: 34px;
+      height: 2px;
+      transform: translateX(-50%);
+      border-radius: 999px;
+      background-image: linear-gradient(90deg, rgba(45,116,184,.72) 0 5px, transparent 5px 9px);
+      background-size: 9px 2px;
+      background-repeat: repeat-x;
+      animation: icon-dash-flow .82s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes icon-dash-flow {
+      to { background-position: 9px 0; }
+    }
+  }
+
+  @media (orientation: landscape) and (pointer: coarse),
+         (orientation: landscape) and (max-height: 520px) {
+    body .cd-card {
+      border: 1px solid rgba(255,255,255,.82);
+      background-color: rgba(238,248,255,.56);
+      background-image:
+        linear-gradient(rgba(45,116,184,.62), rgba(45,116,184,.62)) left top / 18px 2px no-repeat,
+        linear-gradient(rgba(45,116,184,.62), rgba(45,116,184,.62)) left top / 2px 18px no-repeat,
+linear-gradient(rgba(45,116,184,.62), rgba(45,116,184,.62)) right top / 18px 2px no-repeat,
+        linear-gradient(rgba(45,116,184,.62), rgba(45,116,184,.62)) right top / 2px 18px no-repeat,
+        linear-gradient(rgba(45,116,184,.48), rgba(45,116,184,.48)) left bottom / 18px 2px no-repeat,
+        linear-gradient(rgba(45,116,184,.48), rgba(45,116,184,.48)) left bottom / 2px 18px no-repeat,
+        linear-gradient(rgba(45,116,184,.48), rgba(45,116,184,.48)) right bottom / 18px 2px no-repeat,
+        linear-gradient(rgba(45,116,184,.48), rgba(45,116,184,.48)) right bottom / 2px 18px no-repeat,
+        linear-gradient(135deg, rgba(255,255,255,.82), rgba(219,239,255,.48) 56%, rgba(239,248,255,.68));
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      backdrop-filter: blur(24px) saturate(180%);
+      box-shadow:
+        0 18px 46px rgba(22,55,93,.14),
+        inset 0 1px 0 rgba(255,255,255,.96),
+        inset 0 -1px 0 rgba(45,116,184,.06);
+    }
+    body .cd-card::before {
+border: 0 !important;
+      box-shadow: none !important;
+      background: conic-gradient(from 0deg,
+        transparent 0deg,
+        rgba(45,116,184,.34) 52deg,
+        transparent 112deg,
+        transparent 210deg,
+        rgba(45,116,184,.18) 258deg,
+        transparent 318deg) !important;
+      -webkit-mask: radial-gradient(circle, transparent 61%, #000 62% 65%, transparent 66%);
+      mask: radial-gradient(circle, transparent 61%, #000 62% 65%, transparent 66%);
+    }
+    body .cd-card::after {
+      background: linear-gradient(90deg, transparent, rgba(45,116,184,.58), transparent) !important;
+    }
+    body .cd-label {
+      color: #486a89;
+    }
+    body .cd-unit,
+    body .cd-affix {
+      color: #607d98;
+    }
+    body .cd-num {
+      background: linear-gradient(180deg, #17456f 0%, #3c91cf 100%) !important;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent !important;
+      filter: drop-shadow(0 2px 8px rgba(60,145,207,.18));
+    }
+body .cd-card .icon {
+      border: 1px solid rgba(255,255,255,.34);
+      background: linear-gradient(150deg, rgba(57,119,176,.96), rgba(20,61,105,.98));
+      box-shadow:
+        0 12px 26px rgba(22,55,93,.22),
+        inset 0 1px 0 rgba(255,255,255,.30),
+        0 0 16px rgba(60,145,207,.16);
+    }
+  }
+
+  /* ========== V6：光点装饰、修复数字方块、加强 HUD、延长转屏 ========== */
+  @media (orientation: portrait) and (pointer: coarse),
+         (max-width: 760px) {
+    body .cd-card .icon::after {
+      width: 5px;
+      height: 5px;
+      bottom: -11px;
+      border-radius: 50%;
+      background: rgba(52,126,190,.78);
+      box-shadow:
+        -9px 1px 0 rgba(52,126,190,.42),
+        9px 1px 0 rgba(52,126,190,.42),
+        0 0 10px rgba(52,126,190,.34);
+      animation: icon-dots-breathe 1.28s ease-in-out infinite;
+    }
+    @keyframes icon-dots-breathe {
+      0%, 100% {
+        transform: translateX(-50%) scale(.78);
+        opacity: .48;
+      }
+      50% {
+        transform: translateX(-50%) scale(1.08);
+opacity: .95;
+      }
+    }
+  }
+
+  @media (orientation: landscape) and (pointer: coarse),
+         (orientation: landscape) and (max-height: 520px) {
+    body .cd-card {
+      border: 1px solid rgba(142,212,255,.34);
+      background:
+        linear-gradient(rgba(142,212,255,.78), rgba(142,212,255,.78)) left top / 18px 2px no-repeat,
+        linear-gradient(rgba(142,212,255,.78), rgba(142,212,255,.78)) left top / 2px 18px no-repeat,
+        linear-gradient(rgba(142,212,255,.78), rgba(142,212,255,.78)) right top / 18px 2px no-repeat,
+        linear-gradient(rgba(142,212,255,.78), rgba(142,212,255,.78)) right top / 2px 18px no-repeat,
+        linear-gradient(rgba(142,212,255,.48), rgba(142,212,255,.48)) left bottom / 18px 2px no-repeat,
+        linear-gradient(rgba(142,212,255,.48), rgba(142,212,255,.48)) left bottom / 2px 18px no-repeat,
+        linear-gradient(rgba(142,212,255,.48), rgba(142,212,255,.48)) right bottom / 18px 2px no-repeat,
+        linear-gradient(rgba(142,212,255,.48), rgba(142,212,255,.48)) right bottom / 2px 18px no-repeat,
+linear-gradient(rgba(142,212,255,.075) 1px, transparent 1px) left top / 28px 28px repeat,
+        linear-gradient(90deg, rgba(142,212,255,.075) 1px, transparent 1px) left top / 28px 28px repeat,
+        linear-gradient(135deg, rgba(7,28,53,.86), rgba(18,61,105,.68) 54%, rgba(8,31,58,.84));
+      -webkit-backdrop-filter: blur(26px) saturate(178%);
+      backdrop-filter: blur(26px) saturate(178%);
+      box-shadow:
+        0 20px 52px rgba(3,18,38,.30),
+        inset 0 1px 0 rgba(255,255,255,.20),
+        inset 0 0 38px rgba(95,168,211,.13),
+        0 0 24px rgba(83,177,238,.08);
+    }
+    body .cd-card::before {
+      border: 0 !important;
+      box-shadow: none !important;
+      width: 128px;
+      height: 128px;
+      right: -48px;
+      top: -54px;
+      background: conic-gradient(from 0deg,
+        transparent 0deg,
+        rgba(142,212,255,.78) 48deg,
+        transparent 112deg,
+        transparent 208deg,
+        rgba(142,212,255,.34) 258deg,
+        transparent 318deg) !important;
+-webkit-mask: radial-gradient(circle, transparent 60%, #000 62% 65%, transparent 67%);
+      mask: radial-gradient(circle, transparent 60%, #000 62% 65%, transparent 67%);
+      animation: hud-ring-spin 3.1s linear infinite !important;
+      opacity: .82;
+    }
+    body .cd-card::after {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(174,226,255,.98), transparent) !important;
+      box-shadow: 0 0 12px rgba(142,212,255,.72);
+      animation: hud-scan 2.5s cubic-bezier(.4,0,.2,1) infinite !important;
+    }
+    body .cd-label {
+      color: rgba(190,229,255,.82);
+      letter-spacing: 2px;
+    }
+    body .cd-unit,
+    body .cd-affix {
+      color: rgba(224,241,255,.80);
+    }
+    body .cd-num,
+    body .cd-value {
+      font-family: 'XITS-Bold', 'XITS Bold', 'XITS', Georgia, 'Times New Roman', serif !important;
+      font-variant-numeric: tabular-nums;
+    }
+    body .cd-num {
+      background: linear-gradient(180deg, #ffffff 0%, #9edcff 100%) !important;
+-webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent !important;
+      text-shadow: none !important;
+      filter: none !important;
+      letter-spacing: .5px;
+    }
+    body .cd-card .icon {
+      border: 1px solid rgba(142,212,255,.34);
+      background: linear-gradient(150deg, rgba(48,126,188,.96), rgba(8,31,58,.98));
+      box-shadow:
+        0 12px 28px rgba(3,18,38,.36),
+        inset 0 1px 0 rgba(255,255,255,.28),
+        0 0 20px rgba(95,168,211,.24);
+    }
+  }
+
+  .rotation-curtain {
+    transition: opacity .34s ease, visibility 0s linear .34s;
+  }
+  body.is-rotating .rotation-curtain {
+    transition: opacity .24s ease, visibility 0s;
+  }
+  .rotation-curtain::before {
+    transition-duration: .46s !important;
+  }
+  .rotation-inner {
+    transition-duration: .28s;
+  }
+  body.landscape-enter .header,
+  body.landscape-enter .countdown,
+  body.landscape-enter .menu,
+  body.landscape-enter .footer {
+    animation-duration: .68s !important;
+}
+  body.landscape-enter .menu .glass-card:nth-child(1) { animation-delay: .05s !important; }
+  body.landscape-enter .menu .glass-card:nth-child(2) { animation-delay: .12s !important; }
+  body.landscape-enter .menu .glass-card:nth-child(3) { animation-delay: .19s !important; }
+
+  /* ========== V7：统一横屏玻璃、稳定数字、慢速完整转屏 ========== */
+  @media (orientation: portrait) and (pointer: coarse),
+         (max-width: 760px) {
+    body .cd-card .icon::after {
+      width: 30px;
+      height: 7px;
+      bottom: -9px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(52,126,190,.20) 0%, rgba(52,126,190,0) 72%);
+      box-shadow: none;
+      animation: icon-soft-glow 2.2s ease-in-out infinite;
+    }
+    @keyframes icon-soft-glow {
+      0%, 100% { transform: translateX(-50%) scale(.86); opacity: .45; }
+      50% { transform: translateX(-50%) scale(1.08); opacity: .82; }
+    }
+  }
+
+  @media (orientation: landscape) and (pointer: coarse),
+         (orientation: landscape) and (max-height: 520px) {
+body .cd-card {
+      border: 1px solid rgba(255,255,255,.82) !important;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.84), rgba(235,244,255,.60)) !important;
+      background-color: rgba(255,255,255,.72) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      backdrop-filter: blur(22px) saturate(180%);
+      box-shadow:
+        0 18px 52px rgba(22,55,93,.12),
+        inset 0 1px 0 rgba(255,255,255,.92),
+        inset 0 -1px 0 rgba(22,55,93,.05) !important;
+    }
+    body .cd-card::before,
+    body .cd-card::after {
+      display: none !important;
+      animation: none !important;
+      background: none !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      -webkit-mask: none !important;
+      mask: none !important;
+    }
+    body .cd-label {
+      color: #52708f !important;
+      letter-spacing: 1.5px;
+    }
+    body .cd-unit,
+    body .cd-affix {
+      color: #607d98 !important;
+    }
+    body .cd-num,
+    body .cd-value {
+font-family: 'XITS-Bold', 'XITS Bold', 'XITS', Georgia, 'Times New Roman', serif !important;
+      font-variant-numeric: tabular-nums;
+    }
+    body .cd-num {
+      background: none !important;
+      -webkit-background-clip: border-box !important;
+      background-clip: border-box !important;
+      -webkit-text-fill-color: #174a78 !important;
+      color: #174a78 !important;
+      text-shadow: 0 0 14px rgba(91,155,213,.20) !important;
+      filter: none !important;
+    }
+    body .cd-card .icon {
+      border: 1px solid rgba(255,255,255,.28);
+      background: linear-gradient(150deg, rgba(49,95,142,.96), rgba(16,42,73,.98));
+      box-shadow:
+        0 12px 26px rgba(22,55,93,.24),
+        inset 0 1px 0 rgba(255,255,255,.30) !important;
+    }
+  }
+
+  /* 慢速电影感转屏：扫入、停留、展开、揭开 */
+  .rotation-curtain {
+    transition: opacity .62s ease, visibility 0s linear .62s;
+  }
+  body.is-rotating .rotation-curtain {
+    transition: opacity .48s ease, visibility 0s;
+  }
+  .rotation-curtain::before {
+transition-duration: .62s !important;
+  }
+  .rotation-inner {
+    transition-duration: .38s;
+  }
+  body.is-rotating .rotate-device {
+    animation-duration: .82s !important;
+  }
+  body.is-rotating .rotation-bar i {
+    animation-duration: 1.55s !important;
+  }
+  body.landscape-enter .header,
+  body.landscape-enter .countdown,
+  body.landscape-enter .menu,
+  body.landscape-enter .footer {
+    animation-duration: 1.02s !important;
+  }
+  body.landscape-enter .menu .glass-card:nth-child(1) { animation-delay: .08s !important; }
+  body.landscape-enter .menu .glass-card:nth-child(2) { animation-delay: .18s !important; }
+  body.landscape-enter .menu .glass-card:nth-child(3) { animation-delay: .28s !important; }
+
+  /* ========== V8：即时遮罩、数字强制显示、修正字体名 ========== */
+  body.is-rotating .rotation-curtain {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transition: none !important;
+    background:
+      radial-gradient(circle at 50% 42%, rgba(255,255,255,.98), rgba(224,239,255,.96) 58%, rgba(239,247,255,.98)) !important;
+}
+  body.is-rotating .rotation-curtain::before {
+    display: none !important;
+  }
+  body.is-rotating .rotation-inner {
+    opacity: 1 !important;
+    transform: scale(1) !important;
+    transition: opacity .22s ease, transform .28s cubic-bezier(.2,.9,.2,1) !important;
+  }
+
+  @media (orientation: landscape) and (pointer: coarse),
+         (orientation: landscape) and (max-height: 520px) {
+    body .cd-card.is-visible,
+    body .cd-card.is-visible * {
+      visibility: visible !important;
+      opacity: 1 !important;
+    }
+    body .cd-num,
+    body .cd-value {
+      font-family: 'XITS-Bold', 'XITS Bold', Georgia, 'Times New Roman', serif !important;
+      font-weight: 700 !important;
+      -webkit-font-smoothing: antialiased;
+    }
+    body .cd-num {
+      background: none !important;
+      -webkit-background-clip: border-box !important;
+      background-clip: border-box !important;
+      -webkit-text-fill-color: #174a78 !important;
+      color: #174a78 !important;
+      text-shadow: 0 0 14px rgba(91,155,213,.20) !important;
+filter: none !important;
+    }
+  }
+
+  /* ========== V9：高对比科技转屏背景 ========== */
+  body.is-rotating .rotation-curtain {
+    background:
+      radial-gradient(circle at 18% 12%, rgba(84,177,238,.34), transparent 34%),
+      radial-gradient(circle at 84% 82%, rgba(64,126,205,.30), transparent 38%),
+      linear-gradient(135deg, #071d38 0%, #103a66 52%, #0a2546 100%) !important;
+  }
+  .rotation-curtain::after {
+    inset: 0 !important;
+    opacity: .52 !important;
+    background-image:
+      linear-gradient(rgba(154,218,255,.13) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(154,218,255,.13) 1px, transparent 1px) !important;
+    background-size: 34px 34px !important;
+    -webkit-mask-image: radial-gradient(circle at 50% 46%, #000 0%, rgba(0,0,0,.72) 52%, transparent 82%) !important;
+    mask-image: radial-gradient(circle at 50% 46%, #000 0%, rgba(0,0,0,.72) 52%, transparent 82%) !important;
+    animation: curtain-grid-drift 1.8s linear infinite !important;
+  }
+  @keyframes curtain-grid-drift {
+from { background-position: 0 0, 0 0; }
+    to { background-position: 34px 34px, 34px 34px; }
+  }
+  .rotation-inner {
+    position: relative;
+    z-index: 2;
+    padding: 26px 34px 24px;
+    border: 1px solid rgba(174,226,255,.24);
+    border-radius: 26px;
+    background:
+      linear-gradient(145deg, rgba(255,255,255,.14), rgba(255,255,255,.055) 52%, rgba(125,212,255,.08));
+    box-shadow:
+      0 24px 70px rgba(0,10,28,.38),
+      inset 0 1px 0 rgba(255,255,255,.22),
+      inset 0 0 34px rgba(125,212,255,.08);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+  }
+  .rotation-title {
+    color: #ffffff !important;
+    text-shadow:
+      0 2px 10px rgba(0,18,42,.72),
+      0 0 22px rgba(142,212,255,.42) !important;
+  }
+  .rotation-sub {
+    color: rgba(226,244,255,.86) !important;
+    text-shadow: 0 1px 8px rgba(0,18,42,.68);
+  }
+  .rotation-bar {
+    background: rgba(226,244,255,.22) !important;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,.20);
+}
+  .rotation-bar i {
+    background: linear-gradient(90deg, #7fd4ff, #ffffff, #7fd4ff) !important;
+    box-shadow: 0 0 14px rgba(142,212,255,.95) !important;
+  }
+  .rotate-device {
+    color: #f2fbff !important;
+    background: rgba(255,255,255,.13) !important;
+    border-color: rgba(210,240,255,.38) !important;
+    box-shadow:
+      0 16px 42px rgba(0,12,31,.38),
+      inset 0 1px 0 rgba(255,255,255,.28),
+      0 0 24px rgba(125,212,255,.18) !important;
+  }
+  .rotate-device::before {
+    border-color: rgba(142,212,255,.72) !important;
+    box-shadow: 0 0 16px rgba(142,212,255,.34);
+  }
+
+  /* ========== V10：序号统一、转屏性能与节奏精简 ========== */
+  @media (orientation: portrait) and (pointer: coarse),
+         (max-width: 760px) {
+    body .menu .card-text { padding-right: 40px; }
+    body .menu .glass-card::after {
+      top: 7px;
+      right: 15px;
+      font-size: clamp(30px, 3.2vw, 44px);
+      line-height: 1;
+      color: rgba(22,55,93,.09);
+      letter-spacing: -1px;
+    }
+  }
+
+  .rotation-curtain,
+.rotation-inner,
+  body.landscape-enter .header,
+  body.landscape-enter .countdown,
+  body.landscape-enter .menu,
+  body.landscape-enter .footer,
+  body.landscape-enter .menu .glass-card {
+    will-change: transform, opacity;
+  }
+  .rotation-inner {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .rotation-curtain::after {
+    animation: none !important;
+  }
+  body.landscape-enter .header,
+  body.landscape-enter .countdown,
+  body.landscape-enter .menu,
+  body.landscape-enter .footer {
+    animation-duration: .58s !important;
+  }
+  body.landscape-enter .menu .glass-card:nth-child(1) { animation-delay: .04s !important; }
+  body.landscape-enter .menu .glass-card:nth-child(2) { animation-delay: .10s !important; }
+  body.landscape-enter .menu .glass-card:nth-child(3) { animation-delay: .16s !important; }
 </style>
 </head>
 <body>
+<div class="rotation-curtain" aria-hidden="true">
+  <div class="rotation-inner">
+    <div class="rotate-device">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<rect x="6.5" y="2.8" width="11" height="18.4" rx="2.4"></rect>
+        <path d="M10.5 18.4h3"></path>
+        <path d="M3.8 8.2 2.2 9.8l1.6 1.6"></path>
+        <path d="M20.2 14.2l1.6-1.6-1.6-1.6"></path>
+      </svg>
+    </div>
+    <div class="rotation-title">横屏学习舱展开中</div>
+    <div class="rotation-sub">正在依据屏幕宽度重新排列</div>
+    <div class="rotation-bar" aria-hidden="true"><i></i></div>
+  </div>
+</div>
 <div class="container">
   <div class="header">
     <div class="logo" style="font-family:'FZHei','PingFang SC','Microsoft YaHei',sans-serif;">孤鸿组</div>
@@ -301,7 +2287,7 @@ display: block;
       <div class="icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3.5" y="5" width="17" height="15.5" rx="2.6" />
+<rect x="3.5" y="5" width="17" height="15.5" rx="2.6" />
           <path d="M3.5 10.2h17" />
           <path d="M8.2 2.8v4.2" />
           <path d="M15.8 2.8v4.2" />
@@ -310,9 +2296,8 @@ display: block;
       <div class="card-text">
         <p class="cd-label" id="cdDaysLabel" style="font-family:'FZKai','PingFang SC','Microsoft YaHei',sans-serif;">距离期末考试</p>
         <div class="cd-value" id="cdDaysValue">
-          <span class="cd-affix">还有</span><span class="cd-num" style="font-family:'XITS‑Bold',serif;">8</span><span class="cd-unit">天</span>
+          <span class="cd-affix">还有</span><span class="cd-num" style="font-family:'XITS-Bold',serif;">8</span><span class="cd-unit">天</span>
         </div>
-        <p class="cd-hint" style="font-family:'FZKai','PingFang SC','Microsoft YaHei',sans-serif;">点击切换到天分秒</p>
 </div>
     </div>
     <div class="glass-card cd-card" id="cdDHMS" role="button" tabindex="0" aria-label="切换到分秒倒计时">
@@ -323,41 +2308,42 @@ display: block;
           <path d="M12 7.6v4.9l3.2 1.9" />
           <path d="M6 12h12" />
         </svg>
-      </div>
+</div>
       <div class="card-text">
         <p class="cd-label" id="cdDHMSLabel" style="font-family:'FZKai','PingFang SC','Microsoft YaHei',sans-serif;">距离期末考试</p>
         <div class="cd-value" id="cdDHMSValue">
-          <span class="cd-affix">还有</span><span class="cd-num" style="font-family:'XITS‑Bold',serif;">8</span><span class="cd-unit">天</span>
-          <span class="cd-num" style="font-family:'XITS‑Bold',serif;">00</span><span class="cd-unit">时</span>
-          <span class="cd-num" style="font-family:'XITS‑Bold',serif;">00</span><span class="cd-unit">分</span>
-<span class="cd-num" style="font-family:'XITS‑Bold',serif;">00</span><span class="cd-unit">秒</span>
+          <span class="cd-affix">还有</span><span class="cd-num" style="font-family:'XITS-Bold',serif;">8</span><span class="cd-unit">天</span>
+          <span class="cd-num" style="font-family:'XITS-Bold',serif;">00</span><span class="cd-unit">时</span>
+          <span class="cd-num" style="font-family:'XITS-Bold',serif;">00</span><span class="cd-unit">分</span>
+<span class="cd-num" style="font-family:'XITS-Bold',serif;">00</span><span class="cd-unit">秒</span>
         </div>
-        <p class="cd-hint" style="font-family:'FZKai','PingFang SC','Microsoft YaHei',sans-serif;">点击切换到分秒</p>
       </div>
     </div>
     <div class="glass-card cd-card" id="cdTime" role="button" tabindex="0" aria-label="返回天数显示">
       <div class="icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12.3" r="8.6" />
+<circle cx="12" cy="12.3" r="8.6" />
           <path d="M12 7.6v4.9l3.2 1.9" />
         </svg>
       </div>
       <div class="card-text">
         <p class="cd-label" id="cdTimeLabel" style="font-family:'FZKai','PingFang SC','Microsoft YaHei',sans-serif;">距离期末考试</p>
         <div class="cd-value" id="cdTimeValue">
-          <span class="cd-affix">还有</span><span class="cd-num" style="font-family:'XITS‑Bold',serif;">11520</span><span class="cd-unit">分</span><span class="cd-num" style="font-family:'XITS‑Bold',serif;">00</span><span class="cd-unit">秒</span>
+          <span class="cd-affix">还有</span><span class="cd-num" style="font-family:'XITS-Bold',serif;">11520</span><span class="cd-unit">分</span><span class="cd-num" style="font-family:'XITS-Bold',serif;">00</span><span class="cd-unit">秒</span>
 </div>
-        <p class="cd-hint" style="font-family:'FZKai','PingFang SC','Microsoft YaHei',sans-serif;">点击返回天数</p>
       </div>
     </div>
   </div>
- 
+  <p class="exam-notice" style="margin: -4px 0 18px; text-align: center; font-family: 'FZKai','PingFang SC','Microsoft YaHei',sans-serif; font-size: 0.76rem; line-height: 1.8; color: #7d8da3; letter-spacing: 0.5px;">
+    期末考试时间：1月14日—1月15日<br>具体考试科目及时间待定
+  </p>
+
   <div class="menu">
     <a href="work.html" class="glass-card">
       <div class="icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
-             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M14 2.5H6.5A2 2 0 0 0 4.5 4.5v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z" />
           <path d="M14 2.5V8h5.5" />
           <path d="M8.2 12.6l1.6 1.6 3.4-3.4" />
@@ -380,7 +2366,7 @@ display: block;
       </div>
       <div class="card-text">
         <h2 style="font-family:'FZHei','PingFang SC','Microsoft YaHei',sans-serif;">作业答案</h2>
-        <p style="font-family:'FZKai','PingFang SC','Microsoft YaHei',sans-serif;">对照参考答案</p>
+<p style="font-family:'FZKai','PingFang SC','Microsoft YaHei',sans-serif;">对照参考答案</p>
       </div>
       <span class="arrow">→</span>
     </a>
@@ -405,7 +2391,7 @@ display: block;
 </div>
 <script>
 (function () {
-  'use strict';
+'use strict';
   var EXAM_TS  = new Date(2027, 0, 14, 8, 0, 0, 0).getTime();
   var EXAM_MID = new Date(2027, 0, 14, 0, 0, 0, 0).getTime();
   var DAY_MS   = 86400000;
@@ -426,7 +2412,7 @@ var valueDays = document.getElementById('cdDaysValue');
   }
   function showDHMSCard() {
     [cardDays, cardDHMS, cardTime].forEach(card => card.classList.remove('is-visible'));
-    cardDHMS.classList.add('is-visible');
+cardDHMS.classList.add('is-visible');
   }
   function showTimeCard() {
     [cardDays, cardDHMS, cardTime].forEach(card => card.classList.remove('is-visible'));
@@ -451,7 +2437,7 @@ var valueDays = document.getElementById('cdDaysValue');
     var isPast = diff < 0;
     var abs    = Math.abs(diff);
     var days  = Math.floor(abs / DAY_MS);
-    var rem1  = abs % DAY_MS;
+var rem1  = abs % DAY_MS;
     var hours = Math.floor(rem1 / HOUR_MS);
     var rem2  = rem1 % HOUR_MS;
     var mins  = Math.floor(rem2 / MIN_MS);
@@ -466,33 +2452,100 @@ var valueDays = document.getElementById('cdDaysValue');
 labelDays.textContent = '距离期末考试';
       valueDays.innerHTML =
         '<span class="cd-affix">还有</span>' +
-        '<span class="cd-num" style="font-family:\'XITS‑Bold\',serif;">' + dayDelta + '</span>' +
+        '<span class="cd-num" style="font-family:\'XITS-Bold\',serif;">' + dayDelta + '</span>' +
         '<span class="cd-unit">天</span>';
     } else if (dayDelta === 0) {
       labelDays.textContent = '期末考试';
-      valueDays.innerHTML = '<span class="cd-num" style="font-family:\'XITS‑Bold\',serif;">今天</span><span class="cd-unit">开考</span>';
+      valueDays.innerHTML = '<span class="cd-num" style="font-family:\'XITS-Bold\',serif;">今天</span><span class="cd-unit">开考</span>';
     } else {
       labelDays.textContent = '期末考试';
       valueDays.innerHTML =
-        '<span class="cd-affix">已过去</span>' +
-        '<span class="cd-num" style="font-family:\'XITS‑Bold\',serif;">' + (-dayDelta) + '</span>' +
+'<span class="cd-affix">已过去</span>' +
+        '<span class="cd-num" style="font-family:\'XITS-Bold\',serif;">' + (-dayDelta) + '</span>' +
         '<span class="cd-unit">天</span>';
     }
     labelDHMS.textContent = isPast ? '期末考试' : '距离期末考试';
     valueDHMS.innerHTML =
       '<span class="cd-affix">' + (isPast ? '已过去' : '还有') + '</span>' +
-      '<span class="cd-num" style="font-family:\'XITS‑Bold\',serif;">' + days + '</span><span class="cd-unit">天</span>' +
-      '<span class="cd-num" style="font-family:\'XITS‑Bold\',serif;">' + pad2(hours) + '</span><span class="cd-unit">时</span>' +
-      '<span class="cd-num" style="font-family:\'XITS‑Bold\',serif;">' + pad2(mins) + '</span><span class="cd-unit">分</span>' +
-      '<span class="cd-num" style="font-family:\'XITS‑Bold\',serif;">' + pad2(secs) + '</span><span class="cd-unit">秒</span>';
+      '<span class="cd-num" style="font-family:\'XITS-Bold\',serif;">' + days + '</span><span class="cd-unit">天</span>' +
+      '<span class="cd-num" style="font-family:\'XITS-Bold\',serif;">' + pad2(hours) + '</span><span class="cd-unit">时</span>' +
+      '<span class="cd-num" style="font-family:\'XITS-Bold\',serif;">' + pad2(mins) + '</span><span class="cd-unit">分</span>' +
+      '<span class="cd-num" style="font-family:\'XITS-Bold\',serif;">' + pad2(secs) + '</span><span class="cd-unit">秒</span>';
     labelTime.textContent = isPast ? '期末考试' : '距离期末考试';
     valueTime.innerHTML =
       '<span class="cd-affix">' + (isPast ? '已过去' : '还有') + '</span>' +
-      '<span class="cd-num" style="font-family:\'XITS‑Bold\',serif;">' + totalMin + '</span><span class="cd-unit">分</span>' +
-      '<span class="cd-num" style="font-family:\'XITS‑Bold\',serif;">' + pad2(sec) + '</span><span class="cd-unit">秒</span>';
+'<span class="cd-num" style="font-family:\'XITS-Bold\',serif;">' + totalMin + '</span><span class="cd-unit">分</span>' +
+      '<span class="cd-num" style="font-family:\'XITS-Bold\',serif;">' + pad2(sec) + '</span><span class="cd-unit">秒</span>';
   }
   update();
   setInterval(update, 1000);
+
+  /* ========== 横竖屏切换：单入口、即时覆盖、短延迟展开 ========== */
+  var orientationMQ = window.matchMedia('(orientation: landscape)');
+  var isLandscape = orientationMQ.matches;
+  var revealTimer = null;
+  var curtainTimer = null;
+  var rotationTitle = document.querySelector('.rotation-title');
+  var rotationSub = document.querySelector('.rotation-sub');
+
+  function playRotation(nextLandscape) {
+    document.body.classList.add('is-rotating');
+    document.body.classList.remove('landscape-enter');
+
+    clearTimeout(revealTimer);
+    clearTimeout(curtainTimer);
+
+    revealTimer = setTimeout(function () {
+      requestAnimationFrame(function () {
+        document.body.classList.add('landscape-enter');
+      });
+}, 480);
+
+    curtainTimer = setTimeout(function () {
+      document.body.classList.remove('is-rotating');
+    }, 1500);
+  }
+
+  function handleOrientationChange(nextLandscape) {
+    if (nextLandscape === isLandscape) return;
+    isLandscape = nextLandscape;
+
+    if (rotationTitle) {
+      rotationTitle.textContent = nextLandscape ? '横屏学习舱展开中' : '竖屏星轨手账展开中';
+    }
+    if (rotationSub) {
+      rotationSub.textContent = nextLandscape ? '正在校准宽屏控制台' : '正在恢复纵向学习动线';
+    }
+    playRotation(nextLandscape);
+  }
+
+  function readOrientation() {
+    handleOrientationChange(window.matchMedia('(orientation: landscape)').matches);
+  }
+
+  if (orientationMQ.addEventListener) {
+    orientationMQ.addEventListener('change', function (event) {
+      handleOrientationChange(event.matches);
+    });
+  } else if (orientationMQ.addListener) {
+    orientationMQ.addListener(function (event) {
+      handleOrientationChange(event.matches);
+    });
+  }
+
+  window.addEventListener('orientationchange', function () {
+    setTimeout(readOrientation, 0);
+  });
+
+  if (window.screen && window.screen.orientation && window.screen.orientation.addEventListener) {
+    window.screen.orientation.addEventListener('change', readOrientation);
+  }
+
+  if (isLandscape) {
+    requestAnimationFrame(function () {
+      document.body.classList.add('landscape-enter');
+    });
+  }
 })();
 </script>
 </body>

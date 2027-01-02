@@ -672,16 +672,360 @@ a.task-card.jump-card {
 .section {
   margin-top: 8px;
 }
+
+/* ========== V17：参考作业清单的液态玻璃主题 + 答案两端对齐 ========== */
+:root {
+  --ink: #17324f;
+  --ink-soft: #5d748c;
+  --muted: #8aa0b5;
+  --blue: #2f7fbd;
+  --blue-deep: #16375d;
+  --cyan: #8ed4ff;
+  --line: rgba(255,255,255,.82);
+  --glass: rgba(255,255,255,.70);
+  --shadow: 0 18px 48px rgba(22,55,93,.12);
+  --radius: 24px;
+  --accent: #2f7fbd;
+  --accent-rgb: 47,127,189;
+}
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body {
+  color: var(--ink);
+  padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background:
+    radial-gradient(circle at 12% 4%, rgba(190,224,255,.72), transparent 30%),
+    radial-gradient(circle at 88% 18%, rgba(207,244,255,.62), transparent 32%),
+    linear-gradient(180deg, #f7fbff 0%, #edf5fc 52%, #f7faff 100%);
+  background-attachment: fixed;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+background-image:
+    linear-gradient(rgba(47,127,189,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(47,127,189,.055) 1px, transparent 1px);
+  background-size: 38px 38px;
+  -webkit-mask-image: radial-gradient(circle at 50% 0%, #000 0%, transparent 72%);
+  mask-image: radial-gradient(circle at 50% 0%, #000 0%, transparent 72%);
+}
+.container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+.header {
+  position: relative;
+  margin: 4px 0 18px;
+  padding: 20px 22px 18px;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: linear-gradient(135deg, rgba(255,255,255,.82), rgba(226,240,255,.48));
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,.96);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+  overflow: hidden;
+  opacity: 1;
+  animation: none;
+}
+.header::after {
+  content: "";
+  position: absolute;
+  right: -54px;
+  top: -66px;
+  width: 170px;
+  height: 170px;
+border-radius: 50%;
+  background: radial-gradient(circle, rgba(142,212,255,.34), transparent 68%);
+  pointer-events: none;
+}
+.header-top { position: relative; z-index: 1; margin-bottom: 0; }
+.header h1 {
+  font-family: "FZHei", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--blue-deep);
+  font-size: clamp(1.55rem, 5vw, 2rem);
+  letter-spacing: .18em;
+  text-shadow: 0 2px 12px rgba(255,255,255,.7);
+}
+.subtitle {
+  position: relative;
+  z-index: 1;
+  margin-top: 9px;
+  color: var(--muted);
+  font-family: "FZKai", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: .76rem;
+  letter-spacing: .28em;
+  text-indent: .28em;
+}
+.divider {
+  width: 42px;
+  height: 3px;
+  margin: 12px 0 0;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--blue-deep), rgba(142,212,255,.2));
+  box-shadow: 0 0 12px rgba(91,155,213,.42);
+}
+.back-btn {
+  border: 1px solid rgba(255,255,255,.88);
+  border-radius: 999px;
+  color: #4b6c8b;
+  background: rgba(255,255,255,.66);
+  box-shadow: 0 6px 18px rgba(22,55,93,.08), inset 0 1px 0 #fff;
+font-family: "FZKai", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.task-card {
+  position: relative;
+  margin-bottom: 13px;
+  padding: 15px 17px 14px 21px;
+  border: 1px solid rgba(255,255,255,.86);
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(255,255,255,.84), rgba(232,243,255,.58));
+  box-shadow: 0 12px 34px rgba(22,55,93,.09), inset 0 1px 0 rgba(255,255,255,.98);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  overflow: hidden;
+}
+.task-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18px;
+  bottom: 18px;
+  width: 4px;
+  border-radius: 0 8px 8px 0;
+  background: linear-gradient(180deg, rgba(var(--accent-rgb),.95), rgba(var(--accent-rgb),.25));
+  box-shadow: 0 0 14px rgba(var(--accent-rgb),.38);
+}
+.task-card::after {
+  content: "";
+  position: absolute;
+  right: -48px;
+  top: -58px;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--accent-rgb),.13), transparent 68%);
+pointer-events: none;
+}
+.task-card[data-subject="语文"] { --accent:#7668d8; --accent-rgb:118,104,216; }
+.task-card[data-subject="数学"] { --accent:#2f7fbd; --accent-rgb:47,127,189; }
+.task-card[data-subject="英语"] { --accent:#169b8b; --accent-rgb:22,155,139; }
+.task-card[data-subject="世界历史"] { --accent:#b07a3a; --accent-rgb:176,122,58; }
+.task-card[data-subject="物理"] { --accent:#5b6ee1; --accent-rgb:91,110,225; }
+.task-card[data-subject="化学"] { --accent:#2f9e68; --accent-rgb:47,158,104; }
+.task-card[data-subject="注意事项"] { --accent:#d39a35; --accent-rgb:211,154,53; }
+.task-card[data-subject="工具"] { --accent:#2f7fbd; --accent-rgb:47,127,189; }
+.task-header { position: relative; z-index: 1; }
+.task-title h3 {
+  color: #183450;
+  font-family: "FZHei", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-weight: 400;
+  font-size: .96rem;
+  line-height: 1.5;
+}
+.icon, .subject-tag {
+  background: linear-gradient(150deg, rgba(var(--accent-rgb),.98), rgba(22,55,93,.98));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 9px 20px rgba(var(--accent-rgb),.24);
+}
+.subject-tag { border-radius: 999px; padding: 4px 9px; }
+.arrow { color: #8aa0b5; }
+.task-content { color: #5d748c; }
+.task-content-inner {
+  font-family: "XITS", "FZShuSong", "PingFang SC", "Microsoft YaHei", serif;
+}
+.task-content b, .task-content strong {
+  color: #17324f;
+  font-family: "XITS-Bold", "FZHei", "PingFang SC", sans-serif;
+  font-weight: 400;
+}
+.q, .section {
+  color: #17324f !important;
+  font-family: "FZHei", "PingFang SC", "Microsoft YaHei", sans-serif !important;
+  font-weight: 400 !important;
+  text-align: left;
+}
+.qno {
+  color: var(--accent);
+  font-family: "XITS-Bold", "FZHei", serif;
+  font-weight: 400;
+  letter-spacing: .2px;
+}
+/* 新增答案默认自动换行；末行左对齐，非末行按词间距/中文字距铺满。 */
+.task-content-inner p,
+.task-content-inner div.answer-line {
+  text-align: justify;
+  text-align-last: left;
+  text-justify: inter-word;
+  word-break: normal;
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+}
+.task-content-inner p[align="center"],
+.task-content-inner p[style*="text-align:center"],
+.task-content-inner p[style*="text-align: center"] {
+  text-align: center;
+  text-align-last: center;
+}
+.task-content-inner .q,
+.task-content-inner .section,
+.task-content-inner .placeholder {
+  text-align: left;
+  text-align-last: left;
+}
+.placeholder {
+  border-color: rgba(var(--accent-rgb),.32);
+  background: rgba(var(--accent-rgb),.07);
+  color: #6b839e;
+}
+.answer-link { color: var(--accent); border-bottom-color: rgba(var(--accent-rgb),.55); }
+.notice-content, .notice-text { color: #6f5a35; }
+.notice-dot {
+  background: linear-gradient(150deg, #e0a844, #9b6a20);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25);
+}
+.footer {
+  color: #9aacbd;
+  font-family: "FZKai", "PingFang SC", sans-serif;
+  letter-spacing: .22em;
+}
+@media (orientation: landscape) and (pointer: coarse),
+       (orientation: landscape) and (max-height: 520px) {
+  body {
+    padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+}
+  .container {
+    max-width: 1180px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 13px;
+    align-items: start;
+  }
+  .header, .footer { grid-column: 1 / -1; }
+  .task-card { margin-bottom: 0; }
+  .task-card.active { grid-column: 1 / -1; }
+}
+@media (orientation: landscape) and (min-width: 1080px) {
+  .container { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); }
+}
+@media (max-width: 420px) {
+  .container { max-width: 100%; }
+  .task-card { padding: 14px 15px 13px 19px; }
+}
+
+
+/* ========== V18：答案页横屏阅读舱 + 转屏过渡 ========== */
+.answer-directory { display: none; }
+@media (orientation: landscape) {
+  body { padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+  .container {
+    max-width: 1440px;
+    display: grid;
+    grid-template-columns: minmax(260px, 310px) minmax(0, 1fr);
+    grid-template-areas: "head board" "foot board";
+gap: 14px 18px;
+    align-items: start;
+  }
+  .header {
+    grid-area: head;
+    position: sticky;
+    top: max(10px, env(safe-area-inset-top));
+    margin: 0;
+    max-height: calc(100dvh - 20px);
+    padding: 17px 18px 15px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .header::-webkit-scrollbar { display: none; }
+  .header h1 { font-size: clamp(1.38rem, 2.1vw, 1.72rem); }
+  .subtitle { margin-top: 7px; font-size: .68rem; letter-spacing: .22em; }
+  .divider { width: 36px; margin-top: 9px; }
+  .answer-directory { display: block; margin-top: 14px; padding-top: 12px; border-top: 1px dashed rgba(22,55,93,.16); }
+  .directory-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 9px; color: #405d79; font-family: "FZHei", "PingFang SC", sans-serif; font-size: .78rem; letter-spacing: .16em; }
+  #directoryCount { color: #8aa0b5; font-family: "XITS-Bold", serif; font-size: .68rem; letter-spacing: .04em; }
+  .directory-list { display: grid; gap: 5px; max-height: min(38vh, 310px); overflow-y: auto; padding-right: 3px; scrollbar-width: thin; scrollbar-color: rgba(47,127,189,.28) transparent; }
+.dir-item {
+    width: 100%; display: flex; align-items: center; gap: 8px; min-width: 0;
+    padding: 8px 9px; border: 1px solid transparent; border-radius: 12px;
+    background: rgba(255,255,255,.46); color: #526b84; font: inherit; text-align: left; cursor: pointer;
+    transition: background .22s ease, border-color .22s ease, transform .22s ease, color .22s ease;
+  }
+  .dir-item:hover { background: rgba(255,255,255,.86); border-color: rgba(47,127,189,.18); transform: translateX(2px); color: #17324f; }
+  .dir-item.is-current { background: linear-gradient(135deg, rgba(47,127,189,.14), rgba(142,212,255,.18)); border-color: rgba(47,127,189,.24); color: #16375d; box-shadow: inset 3px 0 0 var(--accent, #2f7fbd); }
+  .dir-dot { flex: 0 0 auto; width: 7px; height: 7px; border-radius: 50%; background: var(--accent, #2f7fbd); box-shadow: 0 0 8px rgba(var(--accent-rgb, 47,127,189), .35); }
+  .dir-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: "FZHei", "PingFang SC", sans-serif; font-size: .72rem; line-height: 1.45; }
+.dir-item[data-subject="语文"] { --accent:#7668d8; --accent-rgb:118,104,216; }
+  .dir-item[data-subject="数学"] { --accent:#2f7fbd; --accent-rgb:47,127,189; }
+  .dir-item[data-subject="英语"] { --accent:#169b8b; --accent-rgb:22,155,139; }
+  .dir-item[data-subject="世界历史"] { --accent:#b07a3a; --accent-rgb:176,122,58; }
+  .dir-item[data-subject="物理"] { --accent:#5b6ee1; --accent-rgb:91,110,225; }
+  .dir-item[data-subject="化学"] { --accent:#2f9e68; --accent-rgb:47,158,104; }
+  .dir-item[data-subject="注意事项"] { --accent:#d39a35; --accent-rgb:211,154,53; }
+  .dir-item[data-subject="工具"] { --accent:#2f7fbd; --accent-rgb:47,127,189; }
+  .reading-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 10px; }
+  .reading-actions button { appearance: none; border: 1px solid rgba(47,127,189,.18); border-radius: 11px; padding: 7px 6px; background: rgba(255,255,255,.58); color: #426481; font-family: "FZHei", "PingFang SC", sans-serif; font-size: .68rem; letter-spacing: .08em; cursor: pointer; transition: background .2s, transform .2s, color .2s; }
+.reading-actions button:hover { background: #fff; color: #16375d; }
+  .reading-actions button:active { transform: scale(.96); }
+  .answer-board { grid-area: board; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); align-items: start; gap: 14px; min-width: 0; }
+  .footer { grid-area: foot; margin: 2px 0 0; text-align: left; }
+  .task-card { margin: 0; border-radius: 22px; }
+  .task-card.active { grid-column: 1 / -1; box-shadow: 0 20px 52px rgba(22,55,93,.15), inset 0 1px 0 rgba(255,255,255,.98); }
+  .task-card.active .task-content-inner { max-width: 880px; font-size: .88rem; }
+  .task-content-inner p { line-height: 1.82; }
+}
+@media (orientation: landscape) and (min-width: 1180px) {
+  .container { grid-template-columns: 320px minmax(0, 1fr); }
+  .answer-board { grid-template-columns: repeat(auto-fill, minmax(min(100%, 370px), 1fr)); }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  .header { padding: 13px 15px 12px; }
+  .header h1 { font-size: 1.28rem; }
+.answer-directory { margin-top: 10px; padding-top: 9px; }
+  .directory-list { max-height: 27vh; }
+  .reading-actions { margin-top: 8px; }
+  .answer-board { gap: 10px; }
+  .task-card { padding: 12px 14px 11px 18px; }
+  .task-title h3 { font-size: .86rem; }
+  .icon { width: 34px; height: 34px; border-radius: 10px; }
+}
+.rotation-curtain { position: fixed; inset: 0; z-index: 999; display: grid; place-items: center; opacity: 0; visibility: hidden; pointer-events: none; background: radial-gradient(circle at 18% 12%, rgba(84,177,238,.30), transparent 34%), radial-gradient(circle at 84% 82%, rgba(64,126,205,.28), transparent 38%), linear-gradient(135deg,#071d38,#103a66 54%,#0a2546); transition: opacity .34s ease, visibility 0s linear .34s; }
+body.is-rotating .rotation-curtain { visibility: visible; opacity: 1; pointer-events: auto; transition: opacity .18s ease, visibility 0s; }
+.rotation-panel { display: grid; justify-items: center; gap: 12px; padding: 26px 34px; border: 1px solid rgba(255,255,255,.18); border-radius: 26px; background: rgba(255,255,255,.08); box-shadow: 0 24px 70px rgba(0,10,28,.38), inset 0 1px 0 rgba(255,255,255,.18); color: #fff; }
+.rotation-device { width: 54px; height: 54px; display: grid; place-items: center; border-radius: 18px; background: rgba(255,255,255,.13); box-shadow: 0 14px 34px rgba(0,12,31,.34), inset 0 1px 0 rgba(255,255,255,.25); animation: qa-device-turn .72s cubic-bezier(.22,1,.36,1) both; }
+.rotation-device svg { width: 27px; height: 27px; }
+.rotation-title { font-family: "FZShuSong","PingFang SC",sans-serif; font-size: 1rem; letter-spacing: .18em; }
+.rotation-sub { color: rgba(226,244,255,.76); font-family: "FZKai",serif; font-size: .72rem; letter-spacing: .1em; }
+.rotation-bar { width: 138px; height: 3px; overflow: hidden; border-radius: 99px; background: rgba(226,244,255,.2); }
+.rotation-bar i { display: block; width: 38%; height: 100%; border-radius: inherit; background: linear-gradient(90deg,#7fd4ff,#fff); box-shadow: 0 0 12px rgba(142,212,255,.9); animation: qa-bar-load .78s ease-in-out infinite; }
+@keyframes qa-device-turn { from { transform: rotate(0) scale(.82); opacity: .4; } to { transform: rotate(90deg) scale(1); opacity: 1; } }
+@keyframes qa-bar-load { from { transform: translateX(-120%); } to { transform: translateX(360%); } }
+@media (prefers-reduced-motion: reduce) { .rotation-device,.rotation-bar i { animation: none !important; } .rotation-curtain { transition-duration: .01ms !important; } }
+
 </style>
 </head>
 <body>
+<div class="rotation-curtain" aria-hidden="true">
+  <div class="rotation-panel">
+    <div class="rotation-device">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2.4"/><path d="M10.5 18.4h3"/><path d="M3.8 8.2 2.2 9.8l1.6 1.6"/><path d="M20.2 14.2l1.6-1.6-1.6-1.6"/></svg>
+    </div>
+    <div class="rotation-title">答案页重排中</div>
+    <div class="rotation-sub">正在适配横屏阅读宽度</div>
+    <div class="rotation-bar"><i></i></div>
+  </div>
+</div>
+
 <div class="container">
 
   <div class="header">
     <div class="header-top">
       <h1>作业答案</h1>
       <a href="index.html" class="back-btn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M15 18l-6-6 6-6"/>
 </svg>
@@ -690,15 +1034,28 @@ a.task-card.jump-card {
     </div>
     <div class="subtitle">元旦假安排 · 参考答案</div>
     <div class="divider"></div>
+
+    <nav class="answer-directory" aria-label="答案目录">
+      <div class="directory-head">
+        <span>答案目录</span>
+        <span id="directoryCount">0</span>
+      </div>
+      <div id="directoryList" class="directory-list"></div>
+      <div class="reading-actions">
+        <button type="button" id="expandAllBtn">全部展开</button>
+        <button type="button" id="collapseAllBtn">全部收起</button>
+      </div>
+    </nav>
   </div>
 
+<main class="answer-board">
   <!-- ============ 体育分数计算 ============ -->
   <a class="task-card jump-card" href="PEMarks.html" aria-label="打开体育分数计算">
     <div class="task-header">
       <div class="task-title">
         <div class="icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
-               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="14" r="7.2"/>
             <path d="M12 10.2v3.8l2.6 1.6"/>
             <path d="M9.2 2.8h5.6"/>
@@ -728,7 +1085,7 @@ a.task-card.jump-card {
         <h3>元旦假语文家庭作业（一）</h3>
       </div>
       <div class="task-meta">
-        <span class="subject-tag">语文</span>
+<span class="subject-tag">语文</span>
         <span class="arrow">▼</span>
       </div>
     </div>
@@ -768,7 +1125,7 @@ a.task-card.jump-card {
   <div class="task-card">
     <div class="task-header">
       <div class="task-title">
-        <div class="icon">
+<div class="icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
@@ -828,7 +1185,6 @@ a.task-card.jump-card {
 <p class="item">1.&nbsp;醉翁的心意不在酒上，而在山光水色之中。欣赏山水的乐趣，领会在心里，寄托在喝酒上。</p>
 <p class="item">2.&nbsp;太阳出来，树林里的雾气散开，云雾聚拢，山谷就显得昏暗了，这明暗交替变化的，就是山间的清晨和傍晚。</p>
 <p class="item">3.&nbsp;人们只知道跟随太守游玩的快乐，却不知道太守以游人的快乐为快乐。醉了能够和大家一起欢乐，醒来能够用文章记述这乐事的人，就是太守。</p>
-
 <p class="q">3.&nbsp;一、</p>
 <p class="item">①晚上八时左右</p>
 <p class="item">②撑（船）</p>
@@ -1008,7 +1364,7 @@ a.task-card.jump-card {
       <div class="task-content-inner">
         <!-- 保留原数学答案链接；若原链接不是 #，请直接替换下面的 href。 -->
         <p>孤鸿组已整理答案，可<a class="answer-link" href="https://qr61.cn/ogppJI/qJEOO4k?lid=ptelsahjelotm6gck&amp;rlid=ptelsahjelotm6gck" data-answer-key="math-newspaper-20">点击链接</a>查看。</p>
-      </div>
+</div>
     </div>
   </div>
 
@@ -1039,7 +1395,7 @@ a.task-card.jump-card {
   </div>
 
   <!-- ============ 英语 ============ -->
-  <div class="task-card">
+<div class="task-card">
     <div class="task-header">
 <div class="task-title">
         <div class="icon">
@@ -1137,7 +1493,7 @@ stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M3.6 12h16.8"/>
 <path d="M12 3.4c2.4 2.7 2.4 14.5 0 17.2"/>
             <path d="M12 3.4c-2.4 2.7-2.4 14.5 0 17.2"/>
-          </svg>
+</svg>
         </div>
         <h3>No. 7（Unit 3 Section B）学习单（只写背面）</h3>
       </div>
@@ -1179,7 +1535,7 @@ stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="8.6"/>
-            <path d="M3.6 12h16.8"/>
+<path d="M3.6 12h16.8"/>
             <path d="M12 3.4v17.2"/>
             <path d="M5.4 6.6c3.6 2.6 9.6 2.6 13.2 0"/>
 <path d="M5.4 17.4c3.6-2.6 9.6-2.6 13.2 0"/>
@@ -1211,7 +1567,7 @@ stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <p>18.观点：近代以来世界历史是一部殖民体系建立、遭遇抵抗并最终瓦解的历史。</p>
 <p>论述：新航路开辟后，西欧国家率先走上殖民扩张道路。19 世纪末，随着第二次工业革命的推进和垄断资本主义的形成，列强掀起了瓜分世界的狂潮，通过武力征服、经济控制等手段，将亚洲、非洲、拉丁美洲的广大地区变为其殖民地或半殖民地，形成了覆盖全球的资本主义殖民体系。殖民统治给当地人民带来了深重灾难，也必然激起强烈的反抗。从北美独立战争、拉丁美洲独立运动到 19 世纪中叶的印度民族大起义，被压迫民族的反抗斗争持续不断。进入 20 世纪，两次世界大战严重削弱了殖民宗主国的力量，也进一步唤醒了被压迫民族的觉醒。二战结束后，民族解放运动掀起空前高潮，亚洲的印度、巴基斯坦独立，非洲的“独立年”出现，最终在 20 世纪下半叶，旧的殖民体系土崩瓦解，一大批新兴民族国家登上国际政治舞台。</p>
 <p>综上所述：殖民体系的兴衰是近代以来世界历史的一条重要线索，它既是资本主义全球扩张的产物，其瓦解也深刻改变了世界政治地图和国际力量对比，推动了世界多极化趋势的发展。</p>
-      </div>
+</div>
     </div>
   </div>
 
@@ -1243,7 +1599,7 @@ stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <div class="task-content">
       <div class="task-content-inner">
         <!-- 保留原物理答案链接；若原链接不是 #，请直接替换下面的 href。 -->
-        <p>孤鸿组已整理答案，可<a class="answer-link" href="https://qr61.cn/ogppJI/qJEOO4k?lid=ptelsahjelotm6gck&amp;rlid=ptelsahjelotm6gck" data-answer-key="physics-final-assessment">点击链接</a>查看。</p>
+<p>孤鸿组已整理答案，可<a class="answer-link" href="https://qr61.cn/ogppJI/qJEOO4k?lid=ptelsahjelotm6gck&amp;rlid=ptelsahjelotm6gck" data-answer-key="physics-final-assessment">点击链接</a>查看。</p>
 </div>
     </div>
   </div>
@@ -1270,7 +1626,7 @@ stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <div class="task-content">
       <div class="task-content-inner">
         <!-- 保留原化学答案链接；若原链接不是 #，请直接替换下面的 href。 -->
-        <p>孤鸿组已整理答案，可<a class="answer-link" href="https://qr61.cn/ogppJI/qJEOO4k?lid=ptelsahjelotm6gck&amp;rlid=ptelsahjelotm6gck" data-answer-key="chemistry-mock-exam-2">点击链接</a>查看。</p>
+<p>孤鸿组已整理答案，可<a class="answer-link" href="https://qr61.cn/ogppJI/qJEOO4k?lid=ptelsahjelotm6gck&amp;rlid=ptelsahjelotm6gck" data-answer-key="chemistry-mock-exam-2">点击链接</a>查看。</p>
 </div>
     </div>
   </div>
@@ -1296,7 +1652,7 @@ stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <div class="task-content">
       <div class="task-content-inner">
         <div class="notice-content">
-          <div class="notice-item">
+<div class="notice-item">
             <div class="notice-dot">1</div>
             <div class="notice-text"><strong>【中考报名】</strong> 请各位同学在元旦假后带身份证返校，进行中考报名。</div>
 </div>
@@ -1309,6 +1665,8 @@ stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     </div>
   </div>
 
+</main>
+
   <div class="footer">孤鸿组 · 元旦假作业答案</div>
 
 </div>
@@ -1317,12 +1675,100 @@ stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 (function () {
   'use strict';
 
+  /* ---------- 0. 科目识别 ---------- */
+  var SUBJECT_RULES = [
+    { key: '语文', re: /语文|古诗文|文言文|诗歌/ },
+    { key: '数学', re: /数学|少年智力|圆的小结|学习单/ },
+    { key: '英语', re: /英语|Unit|Self|Section|No\.\s*[67]|周报/ },
+    { key: '世界历史', re: /历史/ },
+    { key: '物理', re: /物理/ },
+    { key: '化学', re: /化学/ },
+    { key: '注意事项', re: /注意事项/ },
+    { key: '工具', re: /体育|分数/ }
+  ];
+  document.querySelectorAll('.task-card').forEach(function (card) {
+    var title = (card.querySelector('.task-title h3') || {}).textContent || '';
+    var hit = '工具';
+for (var i = 0; i < SUBJECT_RULES.length; i++) {
+      if (SUBJECT_RULES[i].re.test(title)) { hit = SUBJECT_RULES[i].key; break; }
+    }
+    card.setAttribute('data-subject', hit);
+  });
+
+
+
+  /* ---------- 0.1 横屏答案目录 ---------- */
+  var directoryList = document.getElementById('directoryList');
+  var directoryCount = document.getElementById('directoryCount');
+  var expandAllBtn = document.getElementById('expandAllBtn');
+  var collapseAllBtn = document.getElementById('collapseAllBtn');
+  var answerCards = Array.prototype.slice.call(document.querySelectorAll('.task-card'));
+
+  if (directoryList) {
+    answerCards.forEach(function (card) {
+      var titleEl = card.querySelector('.task-title h3');
+      var title = titleEl ? titleEl.textContent.trim() : '答案条目';
+      var subject = card.getAttribute('data-subject') || '工具';
+      var isLink = card.tagName === 'A';
+      var item = document.createElement(isLink ? 'a' : 'button');
+      item.className = 'dir-item';
+      item.setAttribute('data-subject', subject);
+if (isLink && card.getAttribute('href')) {
+        item.href = card.getAttribute('href');
+      } else {
+        item.type = 'button';
+        item.addEventListener('click', function () {
+          card.classList.add('active');
+          card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+      var dot = document.createElement('span');
+      dot.className = 'dir-dot';
+      var name = document.createElement('span');
+      name.className = 'dir-name';
+      name.textContent = title;
+      item.appendChild(dot);
+      item.appendChild(name);
+      directoryList.appendChild(item);
+    });
+    if (directoryCount) directoryCount.textContent = answerCards.length + ' 项';
+  }
+
+  if (expandAllBtn) {
+    expandAllBtn.addEventListener('click', function () {
+      answerCards.forEach(function (card) {
+        if (card.tagName !== 'A') card.classList.add('active');
+      });
+    });
+  }
+  if (collapseAllBtn) {
+    collapseAllBtn.addEventListener('click', function () {
+answerCards.forEach(function (card) {
+        if (card.tagName !== 'A') card.classList.remove('active');
+      });
+    });
+  }
+
+  if ('IntersectionObserver' in window && directoryList) {
+    var dirItems = Array.prototype.slice.call(directoryList.children);
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var index = answerCards.indexOf(entry.target);
+        dirItems.forEach(function (item, i) {
+          item.classList.toggle('is-current', i === index);
+        });
+      });
+    }, { rootMargin: '-18% 0px -68% 0px', threshold: 0 });
+    answerCards.forEach(function (card) { spy.observe(card); });
+  }
+
   /* ---------- 1. 加粗字体分类 ---------- */
   var CJK_RE = /[\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF\u3000-\u303F\uFF00-\uFFEF]/;
 function markBoldLanguage() {
     var list = document.querySelectorAll('.task-content b, .task-content strong');
     Array.prototype.forEach.call(list, function (el) {
-      if (el.classList.contains('bold-cn') || el.classList.contains('bold-en')) return;
+if (el.classList.contains('bold-cn') || el.classList.contains('bold-en')) return;
       if (CJK_RE.test(el.textContent)) {
         el.classList.add('bold-cn');
       } else {
@@ -1331,66 +1777,93 @@ function markBoldLanguage() {
     });
   }
 
-  /* ---------- 2. 题序着色 ---------- */
-  function decorateTextNode(node) {
-    var text = node.nodeValue;
-    if (!text) return;
-    if (text.indexOf('.') === -1 && text.indexOf('(') === -1 && text.indexOf('（') === -1) return;
-var re = /(^|[^0-9A-Za-z])(?:\((\d{1,2})\)|（(\d{1,2})）|(\d{1,2})\.(?=[(（A-Za-z\u4e00-\u9fa5]))/g;
-    var m, last = 0, matched = false;
-    var frag = document.createDocumentFragment();
+  /* ---------- 2. 题序着色：只处理题号边界，避免误染日期、网址和正文数字 ---------- */
+  var QUESTION_NUMBER_RE = /(\d{1,3}\s*[.．、])(?!\d)|([（(]\s*\d{1,3}\s*[）)])|([ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫ]{1,3}\s*[.．、])|([①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳])/g;
 
-    while ((m = re.exec(text))) {
-      matched = true;
-      var start = m.index + m[1].length;
-      if (start > last) {
-        frag.appendChild(document.createTextNode(text.slice(last, start)));
+  function isQuestionBoundary(text, index, token) {
+    if (index === 0) return true;
+    var prev = text.charAt(index - 1);
+
+    // 括号小题：允许出现在空格、上一题号点号、句读之后。
+    if (token[2] || token[3] || token[4]) {
+      return /[\s\u00a0.．、；;：:）)]/.test(prev);
+    }
+
+    // 数字题号必须位于行首、空白之后，或紧跟题号点号；不处理 1.5、2025年、19世纪等。
+    return /[\s\u00a0]/.test(prev);
+  }
+
+  function wrapQuestionToken(textNode, match) {
+    var text = textNode.nodeValue;
+    var start = match.index;
+    var end = start + match[0].length;
+    var before = text.slice(0, start);
+    var after = text.slice(end);
+var fragment = document.createDocumentFragment();
+
+    if (before) fragment.appendChild(document.createTextNode(before));
+    var span = document.createElement('span');
+    span.className = 'qno';
+    span.textContent = match[0];
+    fragment.appendChild(span);
+    if (after) fragment.appendChild(document.createTextNode(after));
+    textNode.parentNode.replaceChild(fragment, textNode);
+  }
+
+  function decorateQuestionTextNode(node) {
+    var text = node.nodeValue;
+    if (!text || !/\d|[①-⑳Ⅰ-Ⅻ]/.test(text)) return;
+
+    var matches = [];
+    QUESTION_NUMBER_RE.lastIndex = 0;
+    var match;
+    while ((match = QUESTION_NUMBER_RE.exec(text))) {
+      if (isQuestionBoundary(text, match.index, match)) {
+        matches.push(match);
+      }
+    }
+    if (!matches.length) return;
+
+    var fragment = document.createDocumentFragment();
+    var last = 0;
+    matches.forEach(function (item) {
+      if (item.index > last) {
+        fragment.appendChild(document.createTextNode(text.slice(last, item.index)));
 }
       var span = document.createElement('span');
       span.className = 'qno';
-      if (m[2] !== undefined) {
-        span.textContent = '(' + m[2] + ')';
-      } else if (m[3] !== undefined) {
-        span.textContent = '（' + m[3] + '）';
-      } else {
-        span.textContent = m[4] + '.';
-      }
-      frag.appendChild(span);
-      last = m.index + m[0].length;
-    }
-
-    if (!matched) return;
-    if (last < text.length) {
-      frag.appendChild(document.createTextNode(text.slice(last)));
-    }
-    node.parentNode.replaceChild(frag, node);
+      span.textContent = item[0];
+      fragment.appendChild(span);
+      last = item.index + item[0].length;
+    });
+    if (last < text.length) fragment.appendChild(document.createTextNode(text.slice(last)));
+    node.parentNode.replaceChild(fragment, node);
   }
 
-  function decorateQuestionNumbers() {
-    var root = document.querySelector('.container');
-if (!root || !document.createTreeWalker) return;
+  function markQuestionNumbers() {
+    var roots = document.querySelectorAll('.task-content-inner');
+    roots.forEach(function (root) {
+      if (!root || !document.createTreeWalker) return;
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode: function (node) {
+          if (!node.nodeValue || !/\d|[①-⑳Ⅰ-Ⅻ]/.test(node.nodeValue)) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          var parent = node.parentNode;
+          if (!parent) return NodeFilter.FILTER_REJECT;
+          if (parent.classList && parent.classList.contains('qno')) return NodeFilter.FILTER_REJECT;
+          if (parent.closest && parent.closest('a, .answer-link, .placeholder, table, .pinyin, .circle, .notice-dot')) {
+return NodeFilter.FILTER_REJECT;
+          }
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
 
-    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-      acceptNode: function (n) {
-        if (!n.nodeValue) return NodeFilter.FILTER_REJECT;
-        if (!/\d/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
-        var parentNode = n.parentNode;
-        if (parentNode && parentNode.classList &&
-parentNode.classList.contains('qno')) {
-          return NodeFilter.FILTER_REJECT;
-        }
-        if (parentNode && parentNode.closest &&
-            parentNode.closest('.task-title, .circle, .notice-dot')) {
-          return NodeFilter.FILTER_REJECT;
-        }
-        return NodeFilter.FILTER_ACCEPT;
-      }
+      var nodes = [];
+      var current;
+      while ((current = walker.nextNode())) nodes.push(current);
+      nodes.forEach(decorateQuestionTextNode);
     });
-
-    var list = [];
-    var n;
-    while ((n = walker.nextNode())) list.push(n);
-    list.forEach(decorateTextNode);
   }
 
   /* ---------- 3. 拼音整词包裹 ---------- */
@@ -1413,7 +1886,7 @@ matches.push({ start: m.index, end: m.index + m[0].length });
 
     var merged = [matches[0]];
     for (var i = 1; i < matches.length; i++) {
-      var prev = merged[merged.length - 1];
+var prev = merged[merged.length - 1];
       var cur = matches[i];
       var between = text.slice(prev.end, cur.start);
       if (/^\s+$/.test(between)) {
@@ -1445,7 +1918,7 @@ function wrapPinyin(root) {
     var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode: function (n) {
         if (!n.nodeValue) return NodeFilter.FILTER_REJECT;
-        if (n.parentNode && n.parentNode.classList &&
+if (n.parentNode && n.parentNode.classList &&
             n.parentNode.classList.contains('pinyin')) {
           return NodeFilter.FILTER_REJECT;
         }
@@ -1473,11 +1946,30 @@ if (!prev.querySelector('strong')) return;
   }
 
   markBoldLanguage();
-  decorateQuestionNumbers();
+  markQuestionNumbers();
   document.querySelectorAll('.task-content-inner').forEach(function (root) {
-    wrapPinyin(root);
+wrapPinyin(root);
   });
   markPoemAuthors();
+
+  // 后续动态插入或编辑答案时，也重新识别题序；已包裹的题号会自动跳过。
+  if ('MutationObserver' in window) {
+    var questionTimer = 0;
+    var questionObserver = new MutationObserver(function () {
+      clearTimeout(questionTimer);
+      questionTimer = setTimeout(function () {
+        markQuestionNumbers();
+      }, 120);
+    });
+    var answerRoot = document.querySelector('.container');
+    if (answerRoot) {
+      questionObserver.observe(answerRoot, {
+        childList: true,
+        subtree: true,
+        characterData: true
+      });
+    }
+  }
 
   /* ---------- 5. 滚动方向感知 ---------- */
   var scrollDir = 'down';
@@ -1491,8 +1983,7 @@ if (!prev.querySelector('strong')) return;
   }, { passive: true });
 /* ---------- 6. 卡片入场 ---------- */
   var cards = Array.prototype.slice.call(document.querySelectorAll('.task-card'));
-
-  if ('IntersectionObserver' in window) {
+if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
 entries.forEach(function (entry) {
         var el = entry.target;
@@ -1524,7 +2015,7 @@ if (scrollDir === 'up') {
   /* ---------- 7. 大图查看器 ---------- */
   var lightbox = document.getElementById('lightbox');
 var fullImg = document.getElementById('fullImg');
-  var closeBtn = document.getElementById('closeBtn');
+var closeBtn = document.getElementById('closeBtn');
   var imgWrapper = document.getElementById('imgWrapper');
 
   var scale = 1;
@@ -1564,7 +2055,7 @@ var initialScale = 1;
   }
 
   if (lightbox && closeBtn && imgWrapper) {
-    lightbox.addEventListener('click', function (e) {
+lightbox.addEventListener('click', function (e) {
       if (e.target === lightbox || e.target === imgWrapper) closeLightbox();
     });
 
@@ -1594,7 +2085,7 @@ closeLightbox();
 
     fullImg.addEventListener('touchmove', function (e) {
 if (e.touches.length === 2) {
-        var d = Math.hypot(
+var d = Math.hypot(
           e.touches[0].pageX - e.touches[1].pageX,
           e.touches[0].pageY - e.touches[1].pageY
         );
@@ -1626,7 +2117,7 @@ e.preventDefault();
   cards.forEach(function (card) {
     card.addEventListener('click', function (e) {
       if (card.tagName === 'A') return;
-      var img = e.target.closest('.task-content img');
+var img = e.target.closest('.task-content img');
       if (img && img.src) {
         openLightbox(img.src);
         return;
@@ -1639,5 +2130,24 @@ e.preventDefault();
 })();
 </script>
 
+<script>
+/* qa-orientation-script */
+(function () {
+  var mq = window.matchMedia('(orientation: landscape)');
+  var current = mq.matches;
+  var curtain = document.querySelector('.rotation-curtain');
+  var hideTimer;
+  function play() {
+    if (!curtain) return;
+    document.body.classList.add('is-rotating');
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(function () { document.body.classList.remove('is-rotating'); }, 1350);
+  }
+  function onChange(next) { if (next !== current) { current = next; play(); } }
+  if (mq.addEventListener) mq.addEventListener('change', function (e) { onChange(e.matches); });
+  else if (mq.addListener) mq.addListener(function (e) { onChange(e.matches); });
+  window.addEventListener('orientationchange', function () { setTimeout(function () { onChange(window.matchMedia('(orientation: landscape)').matches); }, 0); });
+})();
+</script>
 </body>
 </html>
